@@ -3117,8 +3117,8 @@
       "cliente": "Clara",
       "canal": "NTW",
       "prazo": "3 meses",
-      "mrr": 17000,
-      "valor": 51000,
+      "mrr": 20000,
+      "valor": 60000,
       "expectativa": "Esta semana",
       "temperatura": "Quente"
     },
@@ -3128,7 +3128,7 @@
       "prazo": "3 meses",
       "mrr": 17000,
       "valor": 51000,
-      "expectativa": "30 dias",
+      "expectativa": "Próxima semana",
       "temperatura": "Morno"
     },
     {
@@ -3921,5 +3921,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-11-28T21:00:07.986Z"
+  "snapshot_at": "2026-11-30T21:00:09.199Z"
 }
