@@ -46,21 +46,6 @@
       "source": "manual"
     },
     {
-      "id": "manual_1795117352008",
-      "cliente": "Riachuelo",
-      "servico": "RPO",
-      "canal": "REN",
-      "valor": 32000,
-      "mensalidade": 16000,
-      "data": "19/11",
-      "mes": "Nov",
-      "alocacoes": "2",
-      "tipo": "Enterprise",
-      "semana": 8,
-      "ciclo": 0,
-      "source": "manual"
-    },
-    {
       "id": "65211167512",
       "cliente": "Cielo Tech",
       "servico": "RPO",
@@ -190,8 +175,22 @@
       "mesCreate": "Nov",
       "anoCreate": 2026,
       "source": "hs",
-      "mensalidade": 17000,
-      "_locked": true
+      "mensalidade": 17000
+    },
+    {
+      "id": "manual_1795117352008",
+      "cliente": "Riachuelo",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 32000,
+      "mensalidade": 16000,
+      "data": "19/11",
+      "mes": "Nov",
+      "alocacoes": "2",
+      "tipo": "Enterprise",
+      "semana": 8,
+      "ciclo": 0,
+      "source": "manual"
     }
   ],
   "cadeiras_rows": [
@@ -3148,6 +3147,15 @@
       "valor": 102000,
       "expectativa": "Próxima semana",
       "temperatura": "Morno"
+    },
+    {
+      "cliente": "Deloitte",
+      "canal": "UP",
+      "prazo": "3 meses",
+      "mrr": 15000,
+      "valor": 45000,
+      "expectativa": "Próxima semana",
+      "temperatura": "Quente"
     }
   ],
   "deals_ignorados": [
@@ -3920,6 +3928,6 @@
     "input-meta-novos-clientes": "8"
   },
   "realizado_locked": true,
-  "active_tab": "churn",
-  "snapshot_at": "2026-12-03T21:00:07.998Z"
+  "active_tab": "dashboard",
+  "snapshot_at": "2026-12-04T12:58:08.124Z"
 }
