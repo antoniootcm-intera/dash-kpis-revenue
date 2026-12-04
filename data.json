@@ -46,6 +46,21 @@
       "source": "manual"
     },
     {
+      "id": "manual_1795117352008",
+      "cliente": "Riachuelo",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 32000,
+      "mensalidade": 16000,
+      "data": "19/11",
+      "mes": "Nov",
+      "alocacoes": "2",
+      "tipo": "Enterprise",
+      "semana": 8,
+      "ciclo": 0,
+      "source": "manual"
+    },
+    {
       "id": "65211167512",
       "cliente": "Cielo Tech",
       "servico": "RPO",
@@ -175,22 +190,8 @@
       "mesCreate": "Nov",
       "anoCreate": 2026,
       "source": "hs",
-      "mensalidade": 17000
-    },
-    {
-      "id": "manual_1795117352008",
-      "cliente": "Riachuelo",
-      "servico": "RPO",
-      "canal": "REN",
-      "valor": 32000,
-      "mensalidade": 16000,
-      "data": "19/11",
-      "mes": "Nov",
-      "alocacoes": "2",
-      "tipo": "Enterprise",
-      "semana": 8,
-      "ciclo": 0,
-      "source": "manual"
+      "mensalidade": 17000,
+      "_locked": true
     }
   ],
   "cadeiras_rows": [
@@ -3128,7 +3129,7 @@
       "mrr": 17000,
       "valor": 51000,
       "expectativa": "Próxima semana",
-      "temperatura": "Morno"
+      "temperatura": "Quente"
     },
     {
       "cliente": "Caffeine Army",
@@ -3146,7 +3147,7 @@
       "mrr": 17000,
       "valor": 102000,
       "expectativa": "Próxima semana",
-      "temperatura": "Morno"
+      "temperatura": "Quente"
     },
     {
       "cliente": "Deloitte",
@@ -3929,5 +3930,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-04T12:58:08.124Z"
+  "snapshot_at": "2026-12-04T21:00:09.092Z"
 }
