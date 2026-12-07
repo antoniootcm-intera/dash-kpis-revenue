@@ -61,6 +61,23 @@
       "source": "manual"
     },
     {
+      "id": "63186774909",
+      "cliente": "Localiza",
+      "servico": "RPO",
+      "canal": "Ren",
+      "valor": 0,
+      "data": "07/12",
+      "mes": "Dez",
+      "alocacoes": "",
+      "tipo": "N/D",
+      "semana": 10,
+      "ciclo": 0,
+      "createdate": "2026-07-27T19:18:20.685Z",
+      "mesCreate": "Jul",
+      "anoCreate": 2026,
+      "source": "hs"
+    },
+    {
       "id": "65211167512",
       "cliente": "Cielo Tech",
       "servico": "RPO",
@@ -78,6 +95,23 @@
       "source": "hs",
       "mensalidade": 17000,
       "_locked": true
+    },
+    {
+      "id": "65664477567",
+      "cliente": "Deloitte",
+      "servico": "RPO",
+      "canal": "Ren",
+      "valor": 180000,
+      "data": "07/12",
+      "mes": "Dez",
+      "alocacoes": "",
+      "tipo": "N/D",
+      "semana": 10,
+      "ciclo": 0,
+      "createdate": "2026-10-05T18:22:24.771Z",
+      "mesCreate": "Out",
+      "anoCreate": 2026,
+      "source": "hs"
     },
     {
       "id": "65730733631",
@@ -1174,6 +1208,52 @@
         ""
       ],
       "source": "hs"
+    },
+    {
+      "id": "cad_hs_63186774909",
+      "dealId": "63186774909",
+      "servico": "RPO",
+      "cliente": "Localiza",
+      "vigencia": "",
+      "dataInicio": "07/12",
+      "meses": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "ATIVO"
+      ],
+      "source": "hs"
+    },
+    {
+      "id": "cad_hs_65664477567",
+      "dealId": "65664477567",
+      "servico": "RPO",
+      "cliente": "Deloitte",
+      "vigencia": "",
+      "dataInicio": "07/12",
+      "meses": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "ATIVO"
+      ],
+      "source": "hs"
     }
   ],
   "contratos_rows": [
@@ -1644,6 +1724,36 @@
       "tipoContrato": "",
       "linkContrato": "",
       "source": "manual"
+    },
+    {
+      "id": "cont_63186774909",
+      "dealId": "63186774909",
+      "cliente": "Localiza",
+      "vigencia": "",
+      "inicio": "07/12",
+      "fim": "",
+      "duracao": null,
+      "cadeiras": null,
+      "valorRPO": null,
+      "valorTotal": null,
+      "tipoContrato": "",
+      "linkContrato": "",
+      "source": "hs"
+    },
+    {
+      "id": "cont_65664477567",
+      "dealId": "65664477567",
+      "cliente": "Deloitte",
+      "vigencia": "",
+      "inicio": "07/12",
+      "fim": "",
+      "duracao": null,
+      "cadeiras": null,
+      "valorRPO": null,
+      "valorTotal": 180000,
+      "tipoContrato": "",
+      "linkContrato": "",
+      "source": "hs"
     }
   ],
   "contratos_encerrados": [
@@ -3922,7 +4032,7 @@
   "okr_state": {
     "input-realizado": "769000",
     "input-clientes": "0",
-    "input-duracao": "57",
+    "input-duracao": "55",
     "cac-gastos": "0",
     "chart-meta": "1800000",
     "chart-periodo": "semanas",
@@ -3930,5 +4040,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-05T21:00:11.501Z"
+  "snapshot_at": "2026-12-07T21:00:10.012Z"
 }
