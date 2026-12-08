@@ -46,38 +46,6 @@
       "source": "manual"
     },
     {
-      "id": "manual_1795117352008",
-      "cliente": "Riachuelo",
-      "servico": "RPO",
-      "canal": "REN",
-      "valor": 32000,
-      "mensalidade": 16000,
-      "data": "19/11",
-      "mes": "Nov",
-      "alocacoes": "2",
-      "tipo": "Enterprise",
-      "semana": 8,
-      "ciclo": 0,
-      "source": "manual"
-    },
-    {
-      "id": "63186774909",
-      "cliente": "Localiza",
-      "servico": "RPO",
-      "canal": "Ren",
-      "valor": 0,
-      "data": "07/12",
-      "mes": "Dez",
-      "alocacoes": "",
-      "tipo": "N/D",
-      "semana": 10,
-      "ciclo": 0,
-      "createdate": "2026-07-27T19:18:20.685Z",
-      "mesCreate": "Jul",
-      "anoCreate": 2026,
-      "source": "hs"
-    },
-    {
       "id": "65211167512",
       "cliente": "Cielo Tech",
       "servico": "RPO",
@@ -95,23 +63,6 @@
       "source": "hs",
       "mensalidade": 17000,
       "_locked": true
-    },
-    {
-      "id": "65664477567",
-      "cliente": "Deloitte",
-      "servico": "RPO",
-      "canal": "Ren",
-      "valor": 180000,
-      "data": "07/12",
-      "mes": "Dez",
-      "alocacoes": "",
-      "tipo": "N/D",
-      "semana": 10,
-      "ciclo": 0,
-      "createdate": "2026-10-05T18:22:24.771Z",
-      "mesCreate": "Out",
-      "anoCreate": 2026,
-      "source": "hs"
     },
     {
       "id": "65730733631",
@@ -224,8 +175,52 @@
       "mesCreate": "Nov",
       "anoCreate": 2026,
       "source": "hs",
-      "mensalidade": 17000,
-      "_locked": true
+      "mensalidade": 17000
+    },
+    {
+      "id": "manual_1795117352008",
+      "cliente": "Riachuelo",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 32000,
+      "mensalidade": 16000,
+      "data": "19/11",
+      "mes": "Nov",
+      "alocacoes": "2",
+      "tipo": "Enterprise",
+      "semana": 8,
+      "ciclo": 0,
+      "source": "manual"
+    },
+    {
+      "id": "manual_deloitte_ren_20261207",
+      "cliente": "Deloitte",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 168000,
+      "mensalidade": 14000,
+      "data": "07/12",
+      "mes": "Dez",
+      "alocacoes": "1",
+      "tipo": "Enterprise",
+      "semana": 10,
+      "ciclo": 0,
+      "source": "manual"
+    },
+    {
+      "id": "manual_deloitte_up_20261207",
+      "cliente": "Deloitte",
+      "servico": "RPO",
+      "canal": "UP",
+      "valor": 45000,
+      "mensalidade": 15000,
+      "data": "07/12",
+      "mes": "Dez",
+      "alocacoes": "1",
+      "tipo": "Enterprise",
+      "semana": 10,
+      "ciclo": 0,
+      "source": "manual"
     }
   ],
   "cadeiras_rows": [
@@ -680,7 +675,7 @@
       "id": "cad_cart_0_0",
       "servico": "RPO",
       "cliente": "Deloitte",
-      "vigencia": "novembro/2026",
+      "vigencia": "novembro/2027",
       "dataInicio": "13/11",
       "duracao": 12,
       "meses": [
@@ -694,8 +689,8 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO",
-        "DESALOCADO"
+        "ATIVO",
+        "ATIVO"
       ],
       "source": "manual"
     },
@@ -1233,27 +1228,28 @@
       "source": "hs"
     },
     {
-      "id": "cad_hs_65664477567",
-      "dealId": "65664477567",
+      "id": "cad_hs_manual_deloitte_up_20261207",
+      "dealId": "manual_deloitte_up_20261207",
       "servico": "RPO",
-      "cliente": "Deloitte",
-      "vigencia": "",
+      "cliente": "Deloitte UP",
+      "vigencia": "março/2027",
       "dataInicio": "07/12",
+      "duracao": 3,
       "meses": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
         "ATIVO"
       ],
-      "source": "hs"
+      "source": "manual"
     }
   ],
   "contratos_rows": [
@@ -1275,13 +1271,13 @@
     {
       "id": "cont_cart_0",
       "cliente": "Deloitte",
-      "vigencia": "novembro/2026",
-      "inicio": "22/10",
-      "fim": "13/11",
+      "vigencia": "novembro/2027",
+      "inicio": "13/11",
+      "fim": "13/11/2027",
       "duracao": 12,
       "cadeiras": 1,
-      "valorRPO": 15000,
-      "valorTotal": 180000,
+      "valorRPO": 14000,
+      "valorTotal": 168000,
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
       "source": "manual"
@@ -1741,19 +1737,19 @@
       "source": "hs"
     },
     {
-      "id": "cont_65664477567",
-      "dealId": "65664477567",
-      "cliente": "Deloitte",
-      "vigencia": "",
+      "id": "cont_manual_deloitte_up_20261207",
+      "dealId": "manual_deloitte_up_20261207",
+      "cliente": "Deloitte UP",
+      "vigencia": "março/2027",
       "inicio": "07/12",
-      "fim": "",
-      "duracao": null,
-      "cadeiras": null,
-      "valorRPO": null,
-      "valorTotal": 180000,
+      "fim": "07/03/2027",
+      "duracao": 3,
+      "cadeiras": 1,
+      "valorRPO": 15000,
+      "valorTotal": 45000,
       "tipoContrato": "",
       "linkContrato": "",
-      "source": "hs"
+      "source": "manual"
     }
   ],
   "contratos_encerrados": [
@@ -3197,24 +3193,6 @@
   ],
   "forecast_deals": [
     {
-      "cliente": "Grupo Boticário",
-      "canal": "REN",
-      "prazo": "4 meses",
-      "mrr": 16000,
-      "valor": 192000,
-      "expectativa": "Mais de 30 dias",
-      "temperatura": "Morno"
-    },
-    {
-      "cliente": "Deloitte",
-      "canal": "REN",
-      "prazo": "12 meses",
-      "mrr": 14000,
-      "valor": 168000,
-      "expectativa": "Próxima semana",
-      "temperatura": "Quente"
-    },
-    {
       "cliente": "AB InBev",
       "canal": "REN",
       "prazo": "6 meses",
@@ -3242,15 +3220,6 @@
       "temperatura": "Quente"
     },
     {
-      "cliente": "Caffeine Army",
-      "canal": "REN",
-      "prazo": "6 meses",
-      "mrr": 15000,
-      "valor": 90000,
-      "expectativa": "30 dias",
-      "temperatura": "Morno"
-    },
-    {
       "cliente": "Ebanx",
       "canal": "REN",
       "prazo": "6 meses",
@@ -3260,13 +3229,13 @@
       "temperatura": "Quente"
     },
     {
-      "cliente": "Deloitte",
-      "canal": "UP",
-      "prazo": "3 meses",
-      "mrr": 15000,
-      "valor": 45000,
-      "expectativa": "Próxima semana",
-      "temperatura": "Quente"
+      "cliente": "Stefanini (US$ 2.700/mês)",
+      "canal": "REN",
+      "prazo": "4 meses",
+      "mrr": 15350,
+      "valor": 61400,
+      "expectativa": "30 dias",
+      "temperatura": "Morno"
     }
   ],
   "deals_ignorados": [
@@ -3299,7 +3268,8 @@
     "60486922796",
     "65730733631",
     "66440424985",
-    "65211167512"
+    "65211167512",
+    "65664477567"
   ],
   "cadeiras_extra_q": {
     "Q3": {
@@ -3841,7 +3811,8 @@
     "56709734927",
     "60786247438",
     "61052851828",
-    "60694988816"
+    "60694988816",
+    "65664477567"
   ],
   "cac_state": {
     "midia": [
@@ -4030,7 +4001,7 @@
   },
   "viewer_password_hash": "e00ef35b38629774fde1de278f2464d26001678b3d0e091e75034d5333de6d31",
   "okr_state": {
-    "input-realizado": "769000",
+    "input-realizado": "982000",
     "input-clientes": "0",
     "input-duracao": "55",
     "cac-gastos": "0",
@@ -4040,5 +4011,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-07T21:00:10.012Z"
+  "snapshot_at": "2026-12-08T17:04:24.377Z"
 }
