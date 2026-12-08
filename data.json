@@ -46,6 +46,68 @@
       "source": "manual"
     },
     {
+      "id": "manual_1795117352008",
+      "cliente": "Riachuelo",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 32000,
+      "mensalidade": 16000,
+      "data": "19/11",
+      "mes": "Nov",
+      "alocacoes": "2",
+      "tipo": "Enterprise",
+      "semana": 8,
+      "ciclo": 0,
+      "source": "manual"
+    },
+    {
+      "id": "manual_deloitte_ren_20261207",
+      "cliente": "Deloitte",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 168000,
+      "mensalidade": 14000,
+      "data": "07/12",
+      "mes": "Dez",
+      "alocacoes": "1",
+      "tipo": "Enterprise",
+      "semana": 10,
+      "ciclo": 0,
+      "source": "manual"
+    },
+    {
+      "id": "manual_deloitte_up_20261207",
+      "cliente": "Deloitte",
+      "servico": "RPO",
+      "canal": "UP",
+      "valor": 45000,
+      "mensalidade": 15000,
+      "data": "07/12",
+      "mes": "Dez",
+      "alocacoes": "1",
+      "tipo": "Enterprise",
+      "semana": 10,
+      "ciclo": 0,
+      "source": "manual"
+    },
+    {
+      "id": "63186774909",
+      "cliente": "Localiza",
+      "servico": "RPO",
+      "canal": "Ren",
+      "valor": 0,
+      "data": "07/12",
+      "mes": "Dez",
+      "alocacoes": "",
+      "tipo": "N/D",
+      "semana": 10,
+      "ciclo": 0,
+      "createdate": "2026-07-27T19:18:20.685Z",
+      "mesCreate": "Jul",
+      "anoCreate": 2026,
+      "source": "hs"
+    },
+    {
       "id": "65211167512",
       "cliente": "Cielo Tech",
       "servico": "RPO",
@@ -175,52 +237,8 @@
       "mesCreate": "Nov",
       "anoCreate": 2026,
       "source": "hs",
-      "mensalidade": 17000
-    },
-    {
-      "id": "manual_1795117352008",
-      "cliente": "Riachuelo",
-      "servico": "RPO",
-      "canal": "REN",
-      "valor": 32000,
-      "mensalidade": 16000,
-      "data": "19/11",
-      "mes": "Nov",
-      "alocacoes": "2",
-      "tipo": "Enterprise",
-      "semana": 8,
-      "ciclo": 0,
-      "source": "manual"
-    },
-    {
-      "id": "manual_deloitte_ren_20261207",
-      "cliente": "Deloitte",
-      "servico": "RPO",
-      "canal": "REN",
-      "valor": 168000,
-      "mensalidade": 14000,
-      "data": "07/12",
-      "mes": "Dez",
-      "alocacoes": "1",
-      "tipo": "Enterprise",
-      "semana": 10,
-      "ciclo": 0,
-      "source": "manual"
-    },
-    {
-      "id": "manual_deloitte_up_20261207",
-      "cliente": "Deloitte",
-      "servico": "RPO",
-      "canal": "UP",
-      "valor": 45000,
-      "mensalidade": 15000,
-      "data": "07/12",
-      "mes": "Dez",
-      "alocacoes": "1",
-      "tipo": "Enterprise",
-      "semana": 10,
-      "ciclo": 0,
-      "source": "manual"
+      "mensalidade": 17000,
+      "_locked": true
     }
   ],
   "cadeiras_rows": [
@@ -4011,5 +4029,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-08T17:04:24.377Z"
+  "snapshot_at": "2026-12-08T21:00:11.962Z"
 }
