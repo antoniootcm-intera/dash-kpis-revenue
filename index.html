@@ -4996,6 +4996,8 @@ window.addEventListener('DOMContentLoaded', () => {
   _forecastAbinbevUmaVez();
   _forecastClaraUmaVez();
   _forecastEbanxUmaVez();
+  _forecastStefaniniUmaVez();
+  if (_deloitteFechadosUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
   renderCadeiras(); // +3m/+5m pela duração
   _backupLocalEmDisco('load');
 
@@ -5073,6 +5075,78 @@ function _forecastEbanxUmaVez() {
   if (FORECAST_DEALS.some(d => /^ebanx\b/i.test((d.cliente || '').trim()))) return 0;
   FORECAST_DEALS.push({ cliente: 'Ebanx', canal: 'REN', prazo: '6 meses', mrr: 17000, valor: 102000,
                         expectativa: 'Próxima semana', temperatura: 'Morno' });
+  saveForecastDeals();
+  return 1;
+}
+
+// Roda uma vez (07/12/2026): Deloitte fechou dois contratos.
+// • Renovação 12 meses × R$ 14 mil = R$ 168 mil. Atualiza a linha que já existia
+//   (fim 13/11/2026 → novo período 13/11/2026 a 13/11/2027) e reativa a cadeira.
+//   No HubSpot o card "Deloitte | Sheila | Ren" (65664477567) está com R$ 180 mil,
+//   então ele fica bloqueado aqui para não entrar duplicado/errado.
+// • Upsell 3 meses × R$ 15 mil = R$ 45 mil: contrato e cadeira novos, início 07/12.
+// Os dois saem do Forecast.
+function _deloitteFechadosUmaVez() {
+  const FLAG = 'deloitte_fechados_20261207';
+  if (localStorage.getItem(FLAG) === 'true') return 0;
+  localStorage.setItem(FLAG, 'true');
+  const hoje = new Date(2026, 11, 7);
+  const linha = (id, canal, valor, mens, aloc) => ({
+    id, cliente: 'Deloitte', servico: 'RPO', canal, valor, mensalidade: mens,
+    data: '07/12', mes: 'Dez', alocacoes: String(aloc), tipo: 'Enterprise',
+    semana: getSemana(hoje), ciclo: 0, source: 'manual'
+  });
+  let n = 0;
+  hsDeleted.add('65664477567');
+  localStorage.setItem('hs_deleted', JSON.stringify([...hsDeleted]));
+  _ignorarDeals(['65664477567']);
+  // Se o HubSpot já tinha trazido o card de R$ 180 mil, sai a linha e o contrato/cadeira criados por ele
+  tableRows     = tableRows.filter(r => String(r.id) !== '65664477567');
+  contratosRows = contratosRows.filter(c => String(c.dealId) !== '65664477567');
+  cadeirasRows  = cadeirasRows.filter(c => String(c.dealId) !== '65664477567');
+  if (!tableRows.some(r => r.id === 'manual_deloitte_ren_20261207')) {
+    tableRows.push(linha('manual_deloitte_ren_20261207', 'REN', 168000, 14000, 1)); n++;
+  }
+  if (!tableRows.some(r => r.id === 'manual_deloitte_up_20261207')) {
+    const up = linha('manual_deloitte_up_20261207', 'UP', 45000, 15000, 1);
+    tableRows.push(up); n++;
+    contratosRows.push({
+      id: 'cont_' + up.id, dealId: up.id, cliente: 'Deloitte UP', vigencia: 'março/2027',
+      inicio: '07/12', fim: '07/03/2027', duracao: 3, cadeiras: 1, valorRPO: 15000, valorTotal: 45000,
+      tipoContrato: '', linkContrato: '', source: 'manual'
+    });
+    const m = Array(12).fill(''); m[11] = 'ATIVO';
+    cadeirasRows.push({ id: 'cad_hs_' + up.id, dealId: up.id, servico: 'RPO', cliente: 'Deloitte UP',
+      vigencia: 'março/2027', dataInicio: '07/12', duracao: 3, meses: m, source: 'manual' });
+  }
+  saveTableState();
+  // Renovação: atualiza a linha do contrato de 12 meses que terminava em 13/11
+  const c = contratosRows.find(x => x.id === 'cont_cart_0') ||
+            contratosRows.find(x => /^deloitte$/i.test((x.cliente || '').trim()) && x.fim === '13/11');
+  if (c) Object.assign(c, { vigencia: 'novembro/2027', inicio: '13/11', fim: '13/11/2027', duracao: 12,
+                            cadeiras: 1, valorRPO: 14000, valorTotal: 168000 });
+  saveContratosState();
+  const k = cadeirasRows.find(x => x.id === 'cad_cart_0_0');
+  if (k && Array.isArray(k.meses)) { k.meses[10] = 'ATIVO'; k.meses[11] = 'ATIVO'; k.vigencia = 'novembro/2027'; }
+  saveCadeirasState();
+  // Tira os dois do Forecast
+  const antes = FORECAST_DEALS.length;
+  FORECAST_DEALS = FORECAST_DEALS.filter(f => !(/deloitte/i.test(f.cliente || '') &&
+    ((f.canal === 'REN' && +f.valor === 168000) || (f.canal === 'UP' && +f.valor === 45000))));
+  if (FORECAST_DEALS.length !== antes) saveForecastDeals();
+  log.info('q4.deloitte_fechados', { linhas: n });
+  return n;
+}
+
+// Roda uma vez (07/12/2026): oportunidade Stefanini — US$ 2.700/mês × 4 meses,
+// convertido pela cotação do dia (R$ 15.350/mês → R$ 61.400). Canal fica em branco.
+function _forecastStefaniniUmaVez() {
+  const FLAG = 'forecast_stefanini_20261207';
+  if (localStorage.getItem(FLAG) === 'true') return 0;
+  localStorage.setItem(FLAG, 'true');
+  if (FORECAST_DEALS.some(d => /stefanini/i.test(d.cliente || ''))) return 0;
+  FORECAST_DEALS.push({ cliente: 'Stefanini (US$ 2.700/mês)', canal: '', prazo: '4 meses', mrr: 15350, valor: 61400,
+                        expectativa: '30 dias', temperatura: 'Morno' });
   saveForecastDeals();
   return 1;
 }
