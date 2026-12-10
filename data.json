@@ -12,8 +12,11 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 2,
-      "ciclo": 0,
-      "source": "manual"
+      "ciclo": 6,
+      "source": "manual",
+      "cicloInicio": "2026-10-07",
+      "cicloAceite": "2026-10-13",
+      "cicloOrigem": "Contato de renovação"
     },
     {
       "id": "manual_1794335997499",
@@ -27,8 +30,11 @@
       "alocacoes": "1",
       "tipo": "GG",
       "semana": 6,
-      "ciclo": 0,
-      "source": "manual"
+      "ciclo": 6,
+      "source": "manual",
+      "cicloInicio": "2026-09-30",
+      "cicloAceite": "2026-10-06",
+      "cicloOrigem": "Reunião registrada no tl;dv"
     },
     {
       "id": "manual_1794586311155",
@@ -57,8 +63,11 @@
       "alocacoes": "2",
       "tipo": "Enterprise",
       "semana": 8,
-      "ciclo": 0,
-      "source": "manual"
+      "ciclo": 10,
+      "source": "manual",
+      "cicloInicio": "2026-11-09",
+      "cicloAceite": "2026-11-19",
+      "cicloOrigem": "Proposta escrita"
     },
     {
       "id": "manual_deloitte_ren_20261207",
@@ -87,8 +96,11 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 10,
-      "ciclo": 0,
-      "source": "manual"
+      "ciclo": 2,
+      "source": "manual",
+      "cicloInicio": "2026-12-02",
+      "cicloAceite": "2026-12-04",
+      "cicloOrigem": "Proposta"
     },
     {
       "id": "63186774909",
@@ -118,13 +130,16 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 2,
-      "ciclo": 0,
+      "ciclo": 11,
       "createdate": "2026-09-24T20:46:14.037Z",
       "mesCreate": "Set",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-09-28",
+      "cicloAceite": "2026-10-09",
+      "cicloOrigem": "Início confirmado"
     },
     {
       "id": "65730733631",
@@ -137,13 +152,16 @@
       "alocacoes": "1",
       "tipo": "SMB",
       "semana": 4,
-      "ciclo": 0,
+      "ciclo": 17,
       "createdate": "2026-10-05T20:16:38.541Z",
       "mesCreate": "Out",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 15000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-10-06",
+      "cicloAceite": "2026-10-23",
+      "cicloOrigem": "Início confirmado"
     },
     {
       "id": "65740152500",
@@ -175,13 +193,16 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 3,
-      "ciclo": 0,
+      "ciclo": 2,
       "createdate": "2026-10-16T11:56:10.477Z",
       "mesCreate": "Out",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-10-13",
+      "cicloAceite": "2026-10-15",
+      "cicloOrigem": "Conversa sobre a troca de cadeira"
     },
     {
       "id": "66440424985",
@@ -194,13 +215,16 @@
       "alocacoes": "3",
       "tipo": "Enterprise",
       "semana": 5,
-      "ciclo": 0,
+      "ciclo": 4,
       "createdate": "2026-10-21T14:49:16.478Z",
       "mesCreate": "Out",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 16000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-10-30",
+      "cicloAceite": "2026-11-03",
+      "cicloOrigem": "Reunião de renovação registrada no tl;dv"
     },
     {
       "id": "67158952880",
@@ -232,12 +256,15 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 8,
-      "ciclo": 0,
+      "ciclo": 1,
       "createdate": "2026-11-19T18:13:23.210Z",
       "mesCreate": "Nov",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
+      "cicloInicio": "2026-11-18",
+      "cicloAceite": "2026-11-19",
+      "cicloOrigem": "Proposta",
       "_locked": true
     }
   ],
@@ -247,7 +274,7 @@
       "servico": "Staffing",
       "cliente": "ABI",
       "vigencia": "dezembro/2026",
-      "dataInicio": "23/12",
+      "dataInicio": "18/12/2026",
       "duracao": 5,
       "meses": [
         "ATIVO",
@@ -264,14 +291,15 @@
         "DESALOCAÇÃO"
       ],
       "source": "manual",
-      "dealId": "60715092874"
+      "dealId": "60715092874",
+      "contratoId": "cont_cart_10"
     },
     {
       "id": "cad_cart_10_1",
       "servico": "Staffing",
       "cliente": "ABI",
       "vigencia": "dezembro/2026",
-      "dataInicio": "23/12",
+      "dataInicio": "18/12/2026",
       "duracao": 5,
       "meses": [
         "ATIVO",
@@ -287,14 +315,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_10",
+      "dealId": "60715092874"
     },
     {
       "id": "cad_cart_10_2",
       "servico": "Staffing",
       "cliente": "ABI",
       "vigencia": "dezembro/2026",
-      "dataInicio": "23/12",
+      "dataInicio": "18/12/2026",
       "duracao": 5,
       "meses": [
         "ATIVO",
@@ -310,14 +340,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_10",
+      "dealId": "60715092874"
     },
     {
       "id": "cad_cart_10_3",
       "servico": "Staffing",
       "cliente": "ABI",
       "vigencia": "dezembro/2026",
-      "dataInicio": "23/12",
+      "dataInicio": "23/12/2026",
       "duracao": 5,
       "meses": [
         "ATIVO",
@@ -333,14 +365,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_10",
+      "dealId": "60715092874"
     },
     {
       "id": "cad_cart_10_4",
       "servico": "Staffing",
       "cliente": "ABI",
       "vigencia": "dezembro/2026",
-      "dataInicio": "23/12",
+      "dataInicio": "23/12/2026",
       "duracao": 5,
       "meses": [
         "DESALOCADO",
@@ -356,14 +390,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_10",
+      "dealId": "60715092874"
     },
     {
       "id": "cad_cart_10_5",
       "servico": "Staffing",
       "cliente": "ABI",
       "vigencia": "dezembro/2026",
-      "dataInicio": "23/12",
+      "dataInicio": "26/12/2026",
       "duracao": 5,
       "meses": [
         "DESALOCADO",
@@ -379,14 +415,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_10",
+      "dealId": "60715092874"
     },
     {
       "id": "cad_cart_13_0",
       "servico": "RPO",
       "cliente": "Banco Inter",
-      "vigencia": "agosto/2027",
-      "dataInicio": "08/08",
+      "vigencia": "julho/2027",
+      "dataInicio": "30/07/2027",
       "duracao": 12,
       "meses": [
         "DESALOCADO",
@@ -403,14 +441,15 @@
         "ATIVO"
       ],
       "source": "manual",
-      "dealId": "63433823759"
+      "dealId": "",
+      "contratoId": "cont_cart_13"
     },
     {
       "id": "cad_cart_23_0",
       "servico": "RPO",
       "cliente": "Banco Inter",
       "vigencia": "fevereiro/2027",
-      "dataInicio": "10/02",
+      "dataInicio": "18/02/2027",
       "duracao": 6,
       "meses": [
         "DESALOCADO",
@@ -427,14 +466,15 @@
         "ATIVO"
       ],
       "source": "manual",
-      "dealId": "63433823759"
+      "dealId": "63433823762",
+      "contratoId": "cont_cart_23"
     },
     {
       "id": "cad_cart_2_0",
       "servico": "RPO",
       "cliente": "Boticário",
-      "vigencia": "outubro/2026",
-      "dataInicio": "16/10",
+      "vigencia": "janeiro/2027",
+      "dataInicio": "15/01/2027",
       "duracao": 5,
       "meses": [
         "DESALOCADO",
@@ -448,16 +488,17 @@
         "ATIVO",
         "DESALOCAÇÃO",
         "DESALOCADO",
-        "DESALOCADO"
+        "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_2"
     },
     {
       "id": "cad_cart_28_0",
       "servico": "RPO",
       "cliente": "Boticário",
-      "vigencia": "dezembro/2026",
-      "dataInicio": "15/12",
+      "vigencia": "janeiro/2027",
+      "dataInicio": "15/01/2027",
       "duracao": 4,
       "meses": [
         "DESALOCADO",
@@ -471,17 +512,18 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "ATIVO"
       ],
       "source": "manual",
-      "dealId": "63717556601"
+      "dealId": "63717556601",
+      "contratoId": "cont_cart_28"
     },
     {
       "id": "cad_cart_28_1",
       "servico": "RPO",
       "cliente": "Boticário",
-      "vigencia": "dezembro/2026",
-      "dataInicio": "15/12",
+      "vigencia": "janeiro/2027",
+      "dataInicio": "15/01/2027",
       "duracao": 4,
       "meses": [
         "DESALOCADO",
@@ -495,9 +537,11 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_28",
+      "dealId": "63717556601"
     },
     {
       "id": "cad_cart_28_2",
@@ -518,16 +562,17 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "DESALOCADO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "carteiraInativa": true
     },
     {
       "id": "cad_cart_12_0",
       "servico": "RPO",
       "cliente": "Caffeine Army",
-      "vigencia": "dezembro/2026",
-      "dataInicio": "23/12",
+      "vigencia": "janeiro/2027",
+      "dataInicio": "13/01/2027",
       "duracao": 6,
       "meses": [
         "DESALOCADO",
@@ -541,17 +586,18 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "ATIVO"
       ],
       "source": "manual",
-      "dealId": "61052851828"
+      "dealId": "61052851828",
+      "contratoId": "cont_cart_12"
     },
     {
       "id": "cad_cart_17_0",
       "servico": "RPO",
       "cliente": "Caffeine Army MKT/Growth",
-      "vigencia": "janeiro/2027",
-      "dataInicio": "25/01",
+      "vigencia": "fevereiro/2027",
+      "dataInicio": "20/02/2027",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -568,14 +614,15 @@
         "ATIVO"
       ],
       "source": "manual",
-      "dealId": "62929981802"
+      "dealId": "65730733631",
+      "contratoId": "cont_cart_17"
     },
     {
       "id": "cad_cart_4_0",
       "servico": "RPO",
       "cliente": "Cielo",
       "vigencia": "maio/2027",
-      "dataInicio": "11/05",
+      "dataInicio": "28/05/2027",
       "duracao": 12,
       "meses": [
         "DESALOCADO",
@@ -591,14 +638,16 @@
         "ATIVO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_4",
+      "dealId": "manual_1778359450540"
     },
     {
       "id": "cad_cart_8_0",
       "servico": "RPO",
       "cliente": "Cielo CO",
-      "vigencia": "dezembro/2026",
-      "dataInicio": "05/12",
+      "vigencia": "junho/2027",
+      "dataInicio": "02/06/2027",
       "duracao": 6,
       "meses": [
         "DESALOCADO",
@@ -612,18 +661,19 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "ATIVO"
       ],
       "source": "manual",
-      "dealId": "60236781075"
+      "dealId": "68392372827",
+      "contratoId": "cont_68392372827"
     },
     {
       "id": "cad_hs_66137392498",
       "dealId": "66137392498",
       "servico": "RPO",
       "cliente": "Cielo Fortaleza",
-      "vigencia": "abril/2027",
-      "dataInicio": "16/04",
+      "vigencia": "maio/2027",
+      "dataInicio": "11/05/2027",
       "meses": [
         "DESALOCADO",
         "DESALOCADO",
@@ -639,14 +689,15 @@
         "ATIVO"
       ],
       "source": "hs",
-      "duracao": 6
+      "duracao": 6,
+      "contratoId": "cont_66137392498"
     },
     {
       "id": "cad_cart_5_0",
       "servico": "RPO",
       "cliente": "Cielo POA",
-      "vigencia": "junho/2027",
-      "dataInicio": "10/06",
+      "vigencia": "maio/2027",
+      "dataInicio": "23/05/2027",
       "duracao": 6,
       "meses": [
         "DESALOCADO",
@@ -663,14 +714,15 @@
         "ATIVO"
       ],
       "source": "manual",
-      "dealId": "60234055077"
+      "dealId": "manual_cielo_caiane_ren_20261013",
+      "contratoId": "cont_cart_5"
     },
     {
       "id": "cad_cart_16_0",
       "servico": "RPO",
       "cliente": "Cielo Tech",
-      "vigencia": "janeiro/2027",
-      "dataInicio": "29/01",
+      "vigencia": "fevereiro/2027",
+      "dataInicio": "06/02/2027",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -687,14 +739,15 @@
         "ATIVO"
       ],
       "source": "manual",
-      "dealId": "62412761486"
+      "dealId": "65211167512",
+      "contratoId": "cont_cart_16"
     },
     {
       "id": "cad_cart_0_0",
       "servico": "RPO",
       "cliente": "Deloitte",
       "vigencia": "novembro/2027",
-      "dataInicio": "13/11",
+      "dataInicio": "14/11/2027",
       "duracao": 12,
       "meses": [
         "ATIVO",
@@ -710,14 +763,16 @@
         "ATIVO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_0",
+      "dealId": "manual_deloitte_ren_20261207"
     },
     {
       "id": "cad_cart_25_0",
       "servico": "RPO",
       "cliente": "Ebanx",
       "vigencia": "dezembro/2026",
-      "dataInicio": "17/12",
+      "dataInicio": "24/12/2026",
       "duracao": 4,
       "meses": [
         "ATIVO",
@@ -733,14 +788,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_25",
+      "dealId": "manual_1783345973480"
     },
     {
       "id": "cad_cart_1_0",
       "servico": "RPO",
       "cliente": "Facta Promotora",
-      "vigencia": "março/2027",
-      "dataInicio": "16/03",
+      "vigencia": "abril/2027",
+      "dataInicio": "05/04/2027",
       "duracao": 12,
       "meses": [
         "ATIVO",
@@ -756,14 +813,15 @@
         "ATIVO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_1"
     },
     {
       "id": "cad_cart_11_0",
       "servico": "RPO",
       "cliente": "Facta Promotora Tech",
       "vigencia": "março/2027",
-      "dataInicio": "17/03",
+      "dataInicio": "31/03/2027",
       "duracao": 6,
       "meses": [
         "ATIVO",
@@ -779,15 +837,17 @@
         "ATIVO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_11",
+      "dealId": "64175235365"
     },
     {
       "id": "cad_hs_67158952880",
       "dealId": "67158952880",
       "servico": "RPO",
       "cliente": "FiberHome",
-      "vigencia": "janeiro/2027",
-      "dataInicio": "30/01",
+      "vigencia": "fevereiro/2027",
+      "dataInicio": "15/02/2027",
       "meses": [
         "DESALOCADO",
         "DESALOCADO",
@@ -803,14 +863,15 @@
         "ATIVO"
       ],
       "source": "hs",
-      "duracao": 3
+      "duracao": 3,
+      "contratoId": "cont_67158952880"
     },
     {
       "id": "cad_cart_21_0",
       "servico": "RPO",
       "cliente": "GPE",
-      "vigencia": "fevereiro/2027",
-      "dataInicio": "17/02",
+      "vigencia": "março/2027",
+      "dataInicio": "05/03/2027",
       "duracao": 6,
       "meses": [
         "DESALOCADO",
@@ -826,14 +887,16 @@
         "ATIVO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_21",
+      "dealId": "63027950407"
     },
     {
       "id": "cad_cart_18_0",
       "servico": "RPO",
       "cliente": "Jeitto",
-      "vigencia": "janeiro/2027",
-      "dataInicio": "20/01",
+      "vigencia": "fevereiro/2027",
+      "dataInicio": "20/02/2027",
       "duracao": 6,
       "meses": [
         "ATIVO",
@@ -849,14 +912,16 @@
         "ATIVO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_18",
+      "dealId": "manual_1783877670287"
     },
     {
       "id": "cad_cart_29_0",
       "servico": "RPO",
       "cliente": "Localiza",
       "vigencia": "dezembro/2026",
-      "dataInicio": "31/12",
+      "dataInicio": "31/12/2026",
       "duracao": 4,
       "meses": [
         "ATIVO",
@@ -872,14 +937,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_29",
+      "dealId": "manual_1794586311155"
     },
     {
       "id": "cad_cart_27_0",
       "servico": "RPO",
       "cliente": "Olist",
       "vigencia": "dezembro/2026",
-      "dataInicio": "03/12",
+      "dataInicio": "11/12/2026",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -895,14 +962,16 @@
         "ATIVO",
         "DESALOCAÇÃO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_27",
+      "dealId": "manual_1788467102111"
     },
     {
       "id": "cad_cart_22_0",
       "servico": "RPO",
       "cliente": "Radix",
       "vigencia": "dezembro/2026",
-      "dataInicio": "05/12",
+      "dataInicio": "01/12/2026",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -916,17 +985,18 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "DESALOCADO"
       ],
       "source": "manual",
-      "dealId": "62929981839"
+      "dealId": "62929981839",
+      "carteiraInativa": true
     },
     {
       "id": "cad_cart_22_1",
       "servico": "RPO",
       "cliente": "Radix",
       "vigencia": "dezembro/2026",
-      "dataInicio": "29/12",
+      "dataInicio": "01/12/2026",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -940,16 +1010,17 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "DESALOCADO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "carteiraInativa": true
     },
     {
       "id": "cad_cart_22_2",
       "servico": "RPO",
       "cliente": "Radix",
-      "vigencia": "janeiro/2027",
-      "dataInicio": "01/01",
+      "vigencia": "dezembro/2026",
+      "dataInicio": "01/12/2026",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -963,16 +1034,17 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "ATIVO"
+        "DESALOCADO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "carteiraInativa": true
     },
     {
       "id": "cad_cart_7_0",
       "servico": "RPO",
       "cliente": "Renner Varejo",
-      "vigencia": "fevereiro/2027",
-      "dataInicio": "28/02",
+      "vigencia": "março/2027",
+      "dataInicio": "25/03/2027",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -989,37 +1061,15 @@
         "ATIVO"
       ],
       "source": "manual",
-      "dealId": "60177578299"
+      "dealId": "66440424985",
+      "contratoId": "cont_cart_7"
     },
     {
       "id": "cad_cart_7_1",
       "servico": "RPO",
       "cliente": "Renner Varejo",
-      "vigencia": "fevereiro/2027",
-      "dataInicio": "28/02",
-      "duracao": 3,
-      "meses": [
-        "DESALOCADO",
-        "DESALOCADO",
-        "DESALOCADO",
-        "DESALOCADO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO"
-      ],
-      "source": "manual"
-    },
-    {
-      "id": "cad_cart_7_2",
-      "servico": "RPO",
-      "cliente": "Renner Varejo",
-      "vigencia": "fevereiro/2027",
-      "dataInicio": "28/02",
+      "vigencia": "março/2027",
+      "dataInicio": "25/03/2027",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -1036,16 +1086,21 @@
         "ATIVO"
       ],
       "source": "manual",
-      "dealId": "60486922796"
+      "contratoId": "cont_cart_7",
+      "dealId": "66440424985"
     },
     {
-      "id": "cad_cart_9_0",
+      "id": "cad_cart_7_2",
       "servico": "RPO",
-      "cliente": "Riachuelo",
-      "vigencia": "novembro/2026",
-      "dataInicio": "28/11",
-      "duracao": 5,
+      "cliente": "Renner Varejo",
+      "vigencia": "março/2027",
+      "dataInicio": "25/03/2027",
+      "duracao": 3,
       "meses": [
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
         "ATIVO",
         "ATIVO",
         "ATIVO",
@@ -1053,44 +1108,19 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "DESALOCAÇÃO",
-        "DESALOCADO"
+        "ATIVO"
       ],
-      "source": "manual"
-    },
-    {
-      "id": "cad_cart_9_1",
-      "servico": "RPO",
-      "cliente": "Riachuelo",
-      "vigencia": "novembro/2026",
-      "dataInicio": "28/11",
-      "duracao": 5,
-      "meses": [
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "DESALOCAÇÃO",
-        "DESALOCADO"
-      ],
-      "source": "manual"
+      "source": "manual",
+      "dealId": "66440424985",
+      "contratoId": "cont_cart_7"
     },
     {
       "id": "cad_cart_9_2",
       "servico": "RPO",
       "cliente": "Riachuelo",
-      "vigencia": "novembro/2026",
-      "dataInicio": "28/11",
-      "duracao": 5,
+      "vigencia": "janeiro/2027",
+      "dataInicio": "02/01/2027",
+      "duracao": 6,
       "meses": [
         "ATIVO",
         "ATIVO",
@@ -1102,18 +1132,20 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO",
-        "DESALOCADO"
+        "ATIVO",
+        "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_manual_1795117352008",
+      "dealId": "manual_1795117352008"
     },
     {
       "id": "cad_cart_9_3",
       "servico": "RPO",
       "cliente": "Riachuelo",
-      "vigencia": "novembro/2026",
-      "dataInicio": "28/11",
-      "duracao": 5,
+      "vigencia": "janeiro/2027",
+      "dataInicio": "02/01/2027",
+      "duracao": 6,
       "meses": [
         "DESALOCADO",
         "DESALOCADO",
@@ -1125,17 +1157,19 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO",
-        "DESALOCADO"
+        "ATIVO",
+        "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_manual_1795117352008",
+      "dealId": "manual_1795117352008"
     },
     {
       "id": "cad_cart_26_0",
       "servico": "RPO",
       "cliente": "RNP",
       "vigencia": "fevereiro/2027",
-      "dataInicio": "11/02",
+      "dataInicio": "19/02/2027",
       "duracao": 6,
       "meses": [
         "ATIVO",
@@ -1151,132 +1185,68 @@
         "ATIVO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_cart_26",
+      "dealId": "manual_1785845227231"
     },
     {
       "id": "cad_hs_65740152500",
       "dealId": "65740152500",
       "servico": "RPO",
       "cliente": "Deloitte",
-      "vigencia": "",
-      "dataInicio": "10/11",
+      "vigencia": "fevereiro/2027",
+      "dataInicio": "27/02/2027",
       "meses": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
         "ATIVO",
-        ""
-      ],
-      "source": "hs"
-    },
-    {
-      "id": "cad_hs_68392372827",
-      "dealId": "68392372827",
-      "servico": "RPO",
-      "cliente": "Cielo CO",
-      "vigencia": "",
-      "dataInicio": "19/11",
-      "meses": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
         "ATIVO",
-        ""
-      ],
-      "source": "hs"
-    },
-    {
-      "id": "cad_hs_manual_1795117352008",
-      "dealId": "manual_1795117352008",
-      "servico": "RPO",
-      "cliente": "Riachuelo",
-      "vigencia": "",
-      "dataInicio": "19/11",
-      "meses": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
         "ATIVO",
-        ""
-      ],
-      "source": "hs"
-    },
-    {
-      "id": "cad_hs_63186774909",
-      "dealId": "63186774909",
-      "servico": "RPO",
-      "cliente": "Localiza",
-      "vigencia": "",
-      "dataInicio": "07/12",
-      "meses": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
         "ATIVO"
       ],
-      "source": "hs"
+      "source": "hs",
+      "contratoId": "cont_65740152500",
+      "duracao": 3
     },
     {
       "id": "cad_hs_manual_deloitte_up_20261207",
       "dealId": "manual_deloitte_up_20261207",
       "servico": "RPO",
-      "cliente": "Deloitte UP",
+      "cliente": "Deloitte",
       "vigencia": "março/2027",
-      "dataInicio": "07/12",
+      "dataInicio": "15/03/2027",
       "duracao": 3,
       "meses": [
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
         "ATIVO"
       ],
-      "source": "manual"
+      "source": "manual",
+      "contratoId": "cont_manual_deloitte_up_20261207"
     }
   ],
   "contratos_rows": [
     {
       "id": "cont_cart_2",
       "cliente": "Boticário",
-      "vigencia": "novembro/2026",
-      "inicio": "11/05",
-      "fim": "16/11",
+      "vigencia": "janeiro/2027",
+      "inicio": "11/05/2026",
+      "fim": "15/01/2027",
       "duracao": 5,
       "cadeiras": 1,
       "valorRPO": 0,
@@ -1284,276 +1254,203 @@
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
       "source": "manual",
-      "credito": true
+      "credito": true,
+      "observacao": "Uma cadeira de crédito. Prorrogação em cortesia a partir de 14/12/2026.",
+      "nomeContrato": "Boticário II",
+      "vertical": "",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "11/10/2026"
     },
     {
       "id": "cont_cart_0",
       "cliente": "Deloitte",
       "vigencia": "novembro/2027",
-      "inicio": "13/11",
-      "fim": "13/11/2027",
+      "inicio": "14/11/2026",
+      "fim": "14/11/2027",
       "duracao": 12,
       "cadeiras": 1,
       "valorRPO": 14000,
       "valorTotal": 168000,
-      "tipoContrato": "Ordem de Compra",
+      "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_cart_9",
-      "cliente": "Riachuelo",
-      "vigencia": "novembro/2026",
-      "inicio": "24/06",
-      "fim": "28/11",
-      "duracao": 5,
-      "cadeiras": 4,
-      "valorRPO": 16000,
-      "valorTotal": 320000,
-      "tipoContrato": "Ordem de Compra",
-      "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "dealId": "manual_deloitte_ren_20261207",
+      "nomeContrato": "Deloitte III",
+      "vertical": "",
+      "referencia": "III",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "14/11/2027"
     },
     {
       "id": "cont_cart_10",
       "dealId": "60715092874",
       "cliente": "ABI",
       "vigencia": "dezembro/2026",
-      "inicio": "16/05",
-      "fim": "23/12",
+      "inicio": "16/07/2026",
+      "fim": "26/12/2026",
       "duracao": 5,
       "cadeiras": 6,
       "valorRPO": 14000,
       "valorTotal": 420000,
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "observacao": "Fim por cadeira: três em 18/12, duas em 23/12 e uma em 26/12.",
+      "nomeContrato": "ABI V",
+      "vertical": "",
+      "referencia": "V",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "16/12/2026"
     },
     {
       "id": "cont_cart_28",
       "dealId": "63717556601",
       "cliente": "Boticário",
-      "vigencia": "dezembro/2026",
-      "inicio": "13/08",
-      "fim": "15/12",
+      "vigencia": "janeiro/2027",
+      "inicio": "13/08/2026",
+      "fim": "15/01/2027",
       "duracao": 4,
-      "cadeiras": 3,
+      "cadeiras": 2,
       "valorRPO": 16000,
       "valorTotal": 192000,
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "observacao": "Duas cadeiras na carteira atual. O valor vendido cobriu três cadeiras no ciclo original. Prorrogação em cortesia a partir de 14/12/2026.",
+      "nomeContrato": "Boticário III",
+      "vertical": "",
+      "referencia": "III",
+      "tipoVenda": "Expansão",
+      "fimPrevisto": "13/12/2026"
     },
     {
       "id": "cont_cart_12",
       "dealId": "61052851828",
       "cliente": "Caffeine Army",
-      "vigencia": "dezembro/2026",
-      "inicio": "18/06",
-      "fim": "23/12",
+      "vigencia": "janeiro/2027",
+      "inicio": "18/06/2026",
+      "fim": "13/01/2027",
       "duracao": 6,
       "cadeiras": 1,
       "valorRPO": 16000,
       "valorTotal": 96000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_cart_8",
-      "dealId": "60236781075",
-      "cliente": "Cielo CO",
-      "vigencia": "dezembro/2026",
-      "inicio": "01/06",
-      "fim": "05/12",
-      "duracao": 6,
-      "cadeiras": 1,
-      "valorRPO": 17000,
-      "valorTotal": 102000,
-      "tipoContrato": "Ordem de Compra",
-      "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "nomeContrato": "Caffeine Army II",
+      "vertical": "",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "18/12/2026"
     },
     {
       "id": "cont_cart_25",
       "cliente": "Ebanx",
       "vigencia": "dezembro/2026",
-      "inicio": "17/08",
-      "fim": "17/12",
+      "inicio": "18/08/2026",
+      "fim": "24/12/2026",
       "duracao": 4,
       "cadeiras": 1,
       "valorRPO": 17000,
       "valorTotal": 68000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "dealId": "manual_1783345973480",
+      "nomeContrato": "Ebanx IV",
+      "vertical": "",
+      "referencia": "IV",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "18/12/2026"
     },
     {
       "id": "cont_cart_29",
       "cliente": "Localiza",
       "vigencia": "dezembro/2026",
-      "inicio": "31/08",
-      "fim": "31/12",
+      "inicio": "31/08/2026",
+      "fim": "31/12/2026",
       "duracao": 4,
       "cadeiras": 1,
       "valorRPO": 15000,
       "valorTotal": 60000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "dealId": "manual_1794586311155",
+      "nomeContrato": "Localiza II",
+      "vertical": "",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "31/12/2026",
+      "observacao": "Saída prevista para dezembro por internalização da RPO, conforme a lista do time."
     },
     {
       "id": "cont_cart_27",
       "cliente": "Olist",
       "vigencia": "dezembro/2026",
-      "inicio": "03/09",
-      "fim": "03/12",
+      "inicio": "03/09/2026",
+      "fim": "11/12/2026",
       "duracao": 3,
       "cadeiras": 1,
       "valorRPO": 17000,
       "valorTotal": 51000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_radix_0",
-      "dealId": "62929981839",
-      "cliente": "Radix",
-      "vigencia": "dezembro/2026",
-      "inicio": "05/09",
-      "fim": "05/12",
-      "duracao": 3,
-      "cadeiras": 1,
-      "valorRPO": 17000,
-      "valorTotal": 51000,
-      "tipoContrato": "Contrato Assinado",
-      "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_radix_1",
-      "cliente": "Radix",
-      "vigencia": "dezembro/2026",
-      "inicio": "29/09",
-      "fim": "29/12",
-      "duracao": 3,
-      "cadeiras": 1,
-      "valorRPO": 17000,
-      "valorTotal": 51000,
-      "tipoContrato": "Contrato Assinado",
-      "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "dealId": "manual_1788467102111",
+      "nomeContrato": "Olist III",
+      "vertical": "",
+      "referencia": "III",
+      "tipoVenda": "Resgate",
+      "fimPrevisto": "03/12/2026"
     },
     {
       "id": "cont_cart_17",
-      "dealId": "62929981802",
+      "dealId": "65730733631",
       "cliente": "Caffeine Army MKT/Growth",
-      "vigencia": "janeiro/2027",
-      "inicio": "25/10",
-      "fim": "25/01",
+      "vigencia": "fevereiro/2027",
+      "inicio": "26/10/2026",
+      "fim": "20/02/2027",
       "duracao": 3,
       "cadeiras": 1,
       "valorRPO": 15000,
       "valorTotal": 45000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "nomeContrato": "Caffeine Army MKT/Growth II",
+      "vertical": "MKT/Growth",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "26/01/2027"
     },
     {
       "id": "cont_cart_16",
-      "dealId": "62929981759",
+      "dealId": "65211167512",
       "cliente": "Cielo Tech",
-      "vigencia": "janeiro/2027",
-      "inicio": "29/10",
-      "fim": "29/01",
+      "vigencia": "fevereiro/2027",
+      "inicio": "29/10/2026",
+      "fim": "06/02/2027",
       "duracao": 3,
       "cadeiras": 1,
       "valorRPO": 17000,
       "valorTotal": 51000,
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "nomeContrato": "Cielo Tech II",
+      "vertical": "Tech",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "29/01/2027"
     },
     {
       "id": "cont_cart_18",
       "cliente": "Jeitto",
-      "vigencia": "janeiro/2027",
-      "inicio": "20/07",
-      "fim": "20/01",
-      "duracao": 6,
-      "cadeiras": 1,
-      "valorRPO": 15000,
-      "valorTotal": 90000,
-      "tipoContrato": "Contrato Assinado",
-      "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_67158952880",
-      "dealId": "67158952880",
-      "cliente": "FiberHome",
-      "vigencia": "janeiro/2027",
-      "inicio": "30/10",
-      "fim": "30/01",
-      "duracao": 3,
-      "cadeiras": 1,
-      "valorRPO": 17000,
-      "valorTotal": 51000,
-      "tipoContrato": "",
-      "linkContrato": "",
-      "source": "hs"
-    },
-    {
-      "id": "cont_radix_2",
-      "cliente": "Radix",
-      "vigencia": "janeiro/2027",
-      "inicio": "01/10",
-      "fim": "01/01",
-      "duracao": 3,
-      "cadeiras": 1,
-      "valorRPO": 17000,
-      "valorTotal": 51000,
-      "tipoContrato": "Contrato Assinado",
-      "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_cart_7",
-      "dealId": "60177578299",
-      "cliente": "Renner Varejo",
       "vigencia": "fevereiro/2027",
-      "inicio": "30/11",
-      "fim": "28/02",
-      "duracao": 3,
-      "cadeiras": 3,
-      "valorRPO": 16000,
-      "valorTotal": 144000,
-      "tipoContrato": "Ordem de Compra",
-      "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_cart_23",
-      "dealId": "63433823762",
-      "cliente": "Banco Inter",
-      "vigencia": "fevereiro/2027",
-      "inicio": "10/08",
-      "fim": "10/02",
-      "duracao": 6,
-      "cadeiras": 1,
-      "valorRPO": 17000,
-      "valorTotal": 102000,
-      "tipoContrato": "Contrato Assinado",
-      "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_cart_21",
-      "cliente": "GPE",
-      "vigencia": "fevereiro/2027",
-      "inicio": "17/08",
-      "fim": "17/02",
+      "inicio": "20/07/2026",
+      "fim": "20/02/2027",
       "duracao": 6,
       "cadeiras": 1,
       "valorRPO": 15000,
@@ -1561,213 +1458,319 @@
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
       "source": "manual",
-      "dealId": "63027950407"
+      "dealId": "manual_1783877670287",
+      "nomeContrato": "Jeitto VIII",
+      "vertical": "",
+      "referencia": "VIII",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "20/01/2027"
     },
     {
-      "id": "cont_cart_26",
-      "cliente": "RNP",
+      "id": "cont_67158952880",
+      "dealId": "67158952880",
+      "cliente": "FiberHome",
       "vigencia": "fevereiro/2027",
-      "inicio": "11/08",
-      "fim": "11/02",
+      "inicio": "03/11/2026",
+      "fim": "15/02/2027",
+      "duracao": 3,
+      "cadeiras": 1,
+      "valorRPO": 17000,
+      "valorTotal": 51000,
+      "tipoContrato": "",
+      "linkContrato": "",
+      "source": "hs",
+      "observacao": "Ano do fim com acréscimos corrigido para 2027 a partir do início de novembro de 2026.",
+      "nomeContrato": "FiberHome I",
+      "vertical": "",
+      "referencia": "I",
+      "tipoVenda": "Novo",
+      "fimPrevisto": "03/02/2027"
+    },
+    {
+      "id": "cont_cart_7",
+      "dealId": "66440424985",
+      "cliente": "Renner Varejo",
+      "vigencia": "março/2027",
+      "inicio": "04/12/2026",
+      "fim": "25/03/2027",
+      "duracao": 3,
+      "cadeiras": 3,
+      "valorRPO": 16000,
+      "valorTotal": 144000,
+      "tipoContrato": "Ordem de Compra",
+      "linkContrato": "",
+      "source": "manual",
+      "nomeContrato": "Renner Varejo II",
+      "vertical": "Varejo",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "04/03/2027"
+    },
+    {
+      "id": "cont_cart_23",
+      "dealId": "63433823762",
+      "cliente": "Banco Inter",
+      "vigencia": "fevereiro/2027",
+      "inicio": "10/08/2026",
+      "fim": "18/02/2027",
       "duracao": 6,
       "cadeiras": 1,
-      "valorRPO": 13500,
-      "valorTotal": 81000,
+      "valorRPO": 17000,
+      "valorTotal": 102000,
       "tipoContrato": "Contrato Assinado",
-      "linkContrato": "https://drive.google.com/file/d/1NFdeSpAkfwK7UAf43IK-xubvX-GgY3xe/view?usp=sharing",
-      "source": "manual"
+      "linkContrato": "",
+      "source": "manual",
+      "nomeContrato": "Banco Inter I",
+      "vertical": "",
+      "referencia": "I",
+      "tipoVenda": "Expansão",
+      "fimPrevisto": "10/02/2027"
     },
     {
-      "id": "cont_cart_11",
-      "cliente": "Facta Promotora Tech",
+      "id": "cont_cart_21",
+      "cliente": "GPE",
       "vigencia": "março/2027",
-      "inicio": "17/09",
-      "fim": "17/03",
+      "inicio": "17/08/2026",
+      "fim": "05/03/2027",
       "duracao": 6,
       "cadeiras": 1,
       "valorRPO": 15000,
       "valorTotal": 90000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "dealId": "63027950407",
+      "nomeContrato": "GPE II",
+      "vertical": "",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "17/02/2027"
+    },
+    {
+      "id": "cont_cart_26",
+      "cliente": "RNP",
+      "vigencia": "fevereiro/2027",
+      "inicio": "11/08/2026",
+      "fim": "19/02/2027",
+      "duracao": 6,
+      "cadeiras": 1,
+      "valorRPO": 13500,
+      "valorTotal": 81000,
+      "tipoContrato": "Contrato Assinado",
+      "linkContrato": "https://drive.google.com/file/d/1NFdeSpAkfwK7UAf43IK-xubvX-GgY3xe/view?usp=sharing",
+      "source": "manual",
+      "dealId": "manual_1785845227231",
+      "nomeContrato": "RNP V",
+      "vertical": "",
+      "referencia": "V",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "11/02/2027"
+    },
+    {
+      "id": "cont_cart_11",
+      "cliente": "Facta Promotora Tech",
+      "vigencia": "março/2027",
+      "inicio": "18/09/2026",
+      "fim": "31/03/2027",
+      "duracao": 6,
+      "cadeiras": 1,
+      "valorRPO": 15000,
+      "valorTotal": 90000,
+      "tipoContrato": "Contrato Assinado",
+      "linkContrato": "",
+      "source": "manual",
+      "dealId": "64175235365",
+      "nomeContrato": "Facta Promotora Tech IV",
+      "vertical": "Tech",
+      "referencia": "IV",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "18/03/2027"
     },
     {
       "id": "cont_cart_1",
       "cliente": "Facta Promotora",
-      "vigencia": "março/2027",
-      "inicio": "16/03",
-      "fim": "16/03",
+      "vigencia": "abril/2027",
+      "inicio": "16/03/2026",
+      "fim": "05/04/2027",
       "duracao": 12,
       "cadeiras": 1,
       "valorRPO": 15000,
       "valorTotal": 180000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "nomeContrato": "Facta Promotora V",
+      "vertical": "",
+      "referencia": "V",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "16/03/2027"
     },
     {
       "id": "cont_66137392498",
       "dealId": "66137392498",
       "cliente": "Cielo Fortaleza",
-      "vigencia": "abril/2027",
-      "inicio": "16/10",
-      "fim": "16/04",
+      "vigencia": "maio/2027",
+      "inicio": "03/11/2026",
+      "fim": "11/05/2027",
       "duracao": 6,
       "cadeiras": 1,
       "valorRPO": 17000,
       "valorTotal": 102000,
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "hs"
+      "source": "hs",
+      "observacao": "Correspondência provável com o negócio Cielo Fortaleza, de R$ 102 mil. A identificação comercial da vertical precisa de confirmação.",
+      "nomeContrato": "Cielo No/Ne I",
+      "vertical": "No/Ne",
+      "referencia": "I",
+      "tipoVenda": "Expansão",
+      "fimPrevisto": "03/05/2027"
     },
     {
       "id": "cont_cart_4",
       "cliente": "Cielo",
       "vigencia": "maio/2027",
-      "inicio": "11/05",
-      "fim": "11/05",
+      "inicio": "11/05/2026",
+      "fim": "28/05/2027",
       "duracao": 12,
       "cadeiras": 1,
       "valorRPO": 17000,
       "valorTotal": 204000,
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "dealId": "manual_1778359450540",
+      "nomeContrato": "Cielo II",
+      "vertical": "",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "11/05/2027"
     },
     {
       "id": "cont_cart_5",
-      "dealId": "60234055077",
+      "dealId": "manual_cielo_caiane_ren_20261013",
       "cliente": "Cielo POA",
-      "vigencia": "junho/2027",
-      "inicio": "10/12",
-      "fim": "10/06",
+      "vigencia": "maio/2027",
+      "inicio": "27/10/2026",
+      "fim": "23/05/2027",
       "duracao": 6,
       "cadeiras": 1,
       "valorRPO": 17000,
       "valorTotal": 102000,
       "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "observacao": "Expansão no controle operacional. A venda de 13/10 está lançada como renovação.",
+      "nomeContrato": "Cielo POA I",
+      "vertical": "POA",
+      "referencia": "I",
+      "tipoVenda": "Expansão",
+      "fimPrevisto": "27/04/2027"
     },
     {
       "id": "cont_cart_13",
-      "dealId": "63433823759",
+      "dealId": "",
       "cliente": "Banco Inter",
-      "vigencia": "agosto/2027",
-      "inicio": "22/07",
-      "fim": "08/08",
+      "vigencia": "julho/2027",
+      "inicio": "22/07/2026",
+      "fim": "30/07/2027",
       "duracao": 12,
       "cadeiras": 1,
       "valorRPO": 17000,
       "valorTotal": 204000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "observacao": "Vinculado à venda de R$ 204 mil em 26/06/2026 no Q2, sem ID de negócio no histórico.",
+      "nomeContrato": "Banco Inter I",
+      "vertical": "",
+      "referencia": "I",
+      "tipoVenda": "Novo",
+      "fimPrevisto": "22/07/2027"
     },
     {
       "id": "cont_65740152500",
       "dealId": "65740152500",
       "cliente": "Deloitte",
-      "vigencia": "",
-      "inicio": "10/11",
-      "fim": "",
-      "duracao": null,
-      "cadeiras": null,
-      "valorRPO": null,
+      "vigencia": "fevereiro/2027",
+      "inicio": "16/11/2026",
+      "fim": "27/02/2027",
+      "duracao": 3,
+      "cadeiras": 1,
+      "valorRPO": 16000,
       "valorTotal": 48000,
       "tipoContrato": "",
       "linkContrato": "",
-      "source": "hs"
-    },
-    {
-      "id": "cont_manual_1794335997499",
-      "dealId": "manual_1794335997499",
-      "cliente": "Novo Cliente",
-      "vigencia": "",
-      "inicio": "10/11",
-      "fim": "",
-      "duracao": null,
-      "cadeiras": null,
-      "valorRPO": null,
-      "valorTotal": null,
-      "tipoContrato": "",
-      "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_manual_1794586311155",
-      "dealId": "manual_1794586311155",
-      "cliente": "Novo Cliente",
-      "vigencia": "",
-      "inicio": "13/11",
-      "fim": "",
-      "duracao": null,
-      "cadeiras": null,
-      "valorRPO": null,
-      "valorTotal": null,
-      "tipoContrato": "",
-      "linkContrato": "",
-      "source": "manual"
+      "source": "hs",
+      "observacao": "Vínculo provável com a venda Deloitte de 10/11, de R$ 48 mil.",
+      "nomeContrato": "Deloitte Mapeamento II",
+      "vertical": "Mapeamento",
+      "referencia": "II",
+      "tipoVenda": "Expansão",
+      "fimPrevisto": "16/02/2027"
     },
     {
       "id": "cont_68392372827",
       "dealId": "68392372827",
       "cliente": "Cielo CO",
-      "vigencia": "",
-      "inicio": "19/11",
-      "fim": "",
-      "duracao": null,
-      "cadeiras": null,
-      "valorRPO": null,
+      "vigencia": "junho/2027",
+      "inicio": "03/12/2026",
+      "fim": "02/06/2027",
+      "duracao": 6,
+      "cadeiras": 1,
+      "valorRPO": 17000,
       "valorTotal": 102000,
-      "tipoContrato": "",
+      "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "hs"
+      "source": "hs",
+      "observacao": "Prazo de seis meses até 02/06/2027 conforme aceite da renovação.",
+      "nomeContrato": "Cielo CO II",
+      "vertical": "CO",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "02/06/2027"
     },
     {
       "id": "cont_manual_1795117352008",
       "dealId": "manual_1795117352008",
       "cliente": "Riachuelo",
-      "vigencia": "",
-      "inicio": "19/11",
-      "fim": "",
-      "duracao": null,
-      "cadeiras": null,
+      "vigencia": "janeiro/2027",
+      "inicio": "24/06/2026",
+      "fim": "02/01/2027",
+      "duracao": 6,
+      "cadeiras": 2,
       "valorRPO": 16000,
       "valorTotal": 32000,
-      "tipoContrato": "",
+      "tipoContrato": "Ordem de Compra",
       "linkContrato": "",
-      "source": "manual"
-    },
-    {
-      "id": "cont_63186774909",
-      "dealId": "63186774909",
-      "cliente": "Localiza",
-      "vigencia": "",
-      "inicio": "07/12",
-      "fim": "",
-      "duracao": null,
-      "cadeiras": null,
-      "valorRPO": null,
-      "valorTotal": null,
-      "tipoContrato": "",
-      "linkContrato": "",
-      "source": "hs"
+      "source": "manual",
+      "observacao": "Ciclo operacional de seis meses. A venda de R$ 32 mil cobre um mês de prorrogação para duas cadeiras.",
+      "nomeContrato": "Riachuelo VI",
+      "vertical": "",
+      "referencia": "VI",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "24/12/2026"
     },
     {
       "id": "cont_manual_deloitte_up_20261207",
       "dealId": "manual_deloitte_up_20261207",
-      "cliente": "Deloitte UP",
+      "cliente": "Deloitte",
       "vigencia": "março/2027",
-      "inicio": "07/12",
-      "fim": "07/03/2027",
+      "inicio": "08/12/2026",
+      "fim": "15/03/2027",
       "duracao": 3,
       "cadeiras": 1,
       "valorRPO": 15000,
       "valorTotal": 45000,
       "tipoContrato": "",
       "linkContrato": "",
-      "source": "manual"
+      "source": "manual",
+      "observacao": "Renovação no controle operacional. A venda de R$ 45 mil está lançada como upsell.",
+      "nomeContrato": "Deloitte TAX II",
+      "vertical": "TAX",
+      "referencia": "II",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "08/03/2027"
     }
   ],
   "contratos_encerrados": [
@@ -1794,9 +1797,9 @@
       "id": "cont_cart_7",
       "dealId": "60177578299",
       "cliente": "Renner Varejo",
-      "vigencia": "novembro/2026",
-      "inicio": "27/05",
-      "fim": "30/11",
+      "vigencia": "dezembro/2026",
+      "inicio": "27/05/2026",
+      "fim": "07/12/2026",
       "duracao": 6,
       "cadeiras": 3,
       "valorRPO": 16000,
@@ -1806,8 +1809,10 @@
       "source": "manual",
       "status": "renovado",
       "historico": true,
-      "dataSaida": "30/11",
-      "mesSaida": "Nov"
+      "dataSaida": "07/12/2026",
+      "mesSaida": "Dez",
+      "fimPrevisto": "27/11/2026",
+      "nomeContrato": "Renner Varejo II"
     },
     {
       "id": "cont_cart_16",
@@ -1921,6 +1926,46 @@
       "historico": true,
       "dataSaida": "17/09",
       "mesSaida": "Set"
+    },
+    {
+      "id": "cont_cart_8",
+      "dealId": "60236781075",
+      "cliente": "Cielo CO",
+      "vigencia": "dezembro/2026",
+      "inicio": "01/06/2026",
+      "fim": "02/12/2026",
+      "duracao": 6,
+      "cadeiras": 1,
+      "valorRPO": 17000,
+      "valorTotal": 102000,
+      "tipoContrato": "Ordem de Compra",
+      "linkContrato": "",
+      "source": "manual",
+      "fimPrevisto": "01/12/2026",
+      "nomeContrato": "Cielo CO I",
+      "status": "renovado",
+      "historico": true,
+      "dataSaida": "02/12/2026",
+      "mesSaida": "Dez"
+    },
+    {
+      "id": "cont_cart_9",
+      "cliente": "Riachuelo",
+      "vigencia": "novembro/2026",
+      "inicio": "24/06/2026",
+      "fim": "28/11/2026",
+      "duracao": 5,
+      "cadeiras": 4,
+      "valorRPO": 16000,
+      "valorTotal": 320000,
+      "tipoContrato": "Ordem de Compra",
+      "linkContrato": "",
+      "source": "manual",
+      "nomeContrato": "Riachuelo VI",
+      "status": "renovado",
+      "historico": true,
+      "dataSaida": "28/11/2026",
+      "mesSaida": "Nov"
     }
   ],
   "churn_rows": [
@@ -1933,7 +1978,8 @@
       "cadeiras": 2,
       "mrrPerdido": 32000,
       "contratoTotal": 64000,
-      "motivo": "Internalização"
+      "motivo": "Internalização",
+      "detalheMotivo": "Internalização da RPO."
     },
     {
       "id": "churn_1779565077256",
@@ -1944,7 +1990,8 @@
       "cadeiras": 1,
       "mrrPerdido": 0,
       "contratoTotal": 0,
-      "motivo": "Sem volume"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Cliente passando por layoff. Marcela, coordenadora e ponto de contato, estava sobrecarregada. A orientação era cortar parceiros e investimentos."
     },
     {
       "id": "churn_1779565533863",
@@ -1966,7 +2013,8 @@
       "cadeiras": 1,
       "mrrPerdido": 0,
       "contratoTotal": 0,
-      "motivo": "Sem volume"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "A Stellantis elogiou o trabalho e a parceria e decidiu não renovar por estratégia."
     },
     {
       "id": "churn_1779565615728",
@@ -1977,7 +2025,8 @@
       "cadeiras": 6,
       "mrrPerdido": 90000,
       "contratoTotal": 360000,
-      "motivo": "Performance ruim"
+      "motivo": "Performance / experiência do serviço",
+      "detalheMotivo": "Insatisfação com o serviço, conforme a nota do time para XP III."
     },
     {
       "id": "churn_1779565742525",
@@ -1988,7 +2037,8 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 32000,
-      "motivo": "Performance ruim"
+      "motivo": "Performance / experiência do serviço",
+      "detalheMotivo": "Insatisfação com o serviço, conforme a nota do time para XP III."
     },
     {
       "id": "churn_1779565961162",
@@ -1999,7 +2049,8 @@
       "cadeiras": 4,
       "mrrPerdido": 60000,
       "contratoTotal": 360000,
-      "motivo": "Performance ruim"
+      "motivo": "Performance / experiência do serviço",
+      "detalheMotivo": "Insatisfação com o serviço, conforme a nota do time para XP III."
     },
     {
       "id": "churn_1779566035084",
@@ -2010,7 +2061,8 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 96000,
-      "motivo": "Sem volume"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Sem demanda."
     },
     {
       "id": "churn_1779566058905",
@@ -2021,7 +2073,8 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 96000,
-      "motivo": "Sem volume"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Sem demanda."
     },
     {
       "id": "churn_1779566095445",
@@ -2043,7 +2096,8 @@
       "cadeiras": 1,
       "mrrPerdido": 15500,
       "contratoTotal": 99000,
-      "motivo": "Mudança de estratégia"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "A VR decidiu não renovar. Segundo o cliente, um decreto federal mudou a estratégia do ano e reduziu a previsão de vagas."
     },
     {
       "id": "churn_1779566168776",
@@ -2054,7 +2108,8 @@
       "cadeiras": 1,
       "mrrPerdido": 15000,
       "contratoTotal": 45000,
-      "motivo": "Performance ruim"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Congelamento de vagas."
     },
     {
       "id": "churn_1779566191299",
@@ -2065,7 +2120,8 @@
       "cadeiras": 1,
       "mrrPerdido": 17000,
       "contratoTotal": 102000,
-      "motivo": "Projeto com data final"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Sem demanda."
     },
     {
       "id": "churn_1779568688645",
@@ -2076,7 +2132,8 @@
       "cadeiras": 1,
       "mrrPerdido": 15000,
       "contratoTotal": 90000,
-      "motivo": "Mudança de estratégia"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Mudança no contexto da área de recrutamento interna do cliente."
     },
     {
       "id": "churn_1779568708312",
@@ -2087,7 +2144,8 @@
       "cadeiras": 1,
       "mrrPerdido": 14000,
       "contratoTotal": 86000,
-      "motivo": "Performance ruim"
+      "motivo": "Performance / experiência do serviço",
+      "detalheMotivo": "Cliente com vagas complexas e gargalos internos acentuados."
     },
     {
       "id": "churn_1779568747102",
@@ -2098,7 +2156,8 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 48000,
-      "motivo": "Sem volume"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Sem demanda."
     },
     {
       "id": "churn_1779568795388",
@@ -2120,7 +2179,8 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 48000,
-      "motivo": "Performance ruim"
+      "motivo": "Performance / experiência do serviço",
+      "detalheMotivo": "O cliente já havia tido experiências negativas com consultorias. O time identificou gargalos no processo seletivo, buscou referências e ajudou a adotar novas práticas de R&S. A baixa flexibilidade dos processos dificultou atingir o resultado esperado. O cliente avaliou positivamente a atuação, mas decidiu não renovar."
     },
     {
       "id": "churn_1779731471467",
@@ -2131,7 +2191,8 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 48000,
-      "motivo": "Sem volume"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "O projeto previsto foi cancelado e a demanda ficou reduzida."
     },
     {
       "id": "churn_1781817158575",
@@ -2142,7 +2203,8 @@
       "cadeiras": 1,
       "mrrPerdido": 17000,
       "contratoTotal": 34000,
-      "motivo": "Removido do controle de contratos"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Demanda urgente e crítica, com pouco fit com o modelo do serviço. O modelo de trabalho sem formato híbrido ou presencial já havia motivado um churn anterior."
     },
     {
       "id": "churn_1783877900287",
@@ -2153,7 +2215,8 @@
       "cadeiras": 1,
       "mrrPerdido": 17000,
       "contratoTotal": 68000,
-      "motivo": "Sem volume"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Congelamento de vagas."
     },
     {
       "id": "churn_1783902578110",
@@ -2164,7 +2227,8 @@
       "cadeiras": 1,
       "mrrPerdido": 15000,
       "contratoTotal": 15000,
-      "motivo": "Mudança de estratégia"
+      "motivo": "Internalização",
+      "detalheMotivo": "Internalização do processo de recrutamento."
     },
     {
       "id": "churn_cart_0",
@@ -2175,7 +2239,8 @@
       "cadeiras": 1,
       "mrrPerdido": 0,
       "contratoTotal": 0,
-      "motivo": "Fim de contrato"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Sem budget."
     },
     {
       "id": "churn_1790977441429_0",
@@ -2186,7 +2251,8 @@
       "cadeiras": 4,
       "mrrPerdido": 64000,
       "contratoTotal": 64000,
-      "motivo": "Projeto com data final"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Projeto pontual com finalização prevista."
     },
     {
       "id": "churn_1790977441429_4",
@@ -2197,7 +2263,8 @@
       "cadeiras": 3,
       "mrrPerdido": 48000,
       "contratoTotal": 144000,
-      "motivo": "Fim de contrato"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Sem budget."
     },
     {
       "id": "churn_cart_3",
@@ -2208,7 +2275,8 @@
       "cadeiras": 1,
       "mrrPerdido": 18000,
       "contratoTotal": 18000,
-      "motivo": "Fim de contrato"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Vaga específica em Natal, com dificuldade para encontrar RPO disponível. A pessoa alocada pediu desligamento e o cliente desistiu da reposição."
     },
     {
       "id": "churn_1790977441429_8",
@@ -2219,7 +2287,8 @@
       "cadeiras": 1,
       "mrrPerdido": 17000,
       "contratoTotal": 51000,
-      "motivo": "Fim de contrato"
+      "motivo": "Internalização",
+      "detalheMotivo": "Internalização da RPO."
     },
     {
       "id": "churn_cart_5",
@@ -2241,7 +2310,8 @@
       "cadeiras": 2,
       "mrrPerdido": 32000,
       "contratoTotal": 192000,
-      "motivo": "Fim de contrato"
+      "motivo": "Internalização",
+      "detalheMotivo": "Cliente decidiu internalizar o time de recrutamento."
     },
     {
       "id": "churn_stefanini_Ago",
@@ -2252,7 +2322,8 @@
       "cadeiras": 1,
       "mrrPerdido": 14960,
       "contratoTotal": 179520,
-      "motivo": "Fim de contrato"
+      "motivo": "Internalização",
+      "detalheMotivo": "Internalização da RPO."
     },
     {
       "id": "churn_1792498283663",
@@ -2263,7 +2334,8 @@
       "cadeiras": 1,
       "mrrPerdido": 17000,
       "contratoTotal": 51000,
-      "motivo": "Projeto com data final"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "A demanda era para um projeto pontual de três meses."
     },
     {
       "id": "churn_1792498304263",
@@ -2274,7 +2346,8 @@
       "cadeiras": 1,
       "mrrPerdido": 15000,
       "contratoTotal": 90000,
-      "motivo": "Sem volume"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Vagas congeladas por queda na base de clientes da Venturus."
     },
     {
       "id": "churn_1792498543059",
@@ -2296,7 +2369,8 @@
       "cadeiras": 1,
       "mrrPerdido": 17000,
       "contratoTotal": 51000,
-      "motivo": "Fim de contrato"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "A interlocutora informou que precisava do serviço, mas a decisão sobre a continuidade vinha da liderança e ela tinha pouca influência."
     },
     {
       "id": "churn_reconc_cont_cart_24",
@@ -2307,7 +2381,8 @@
       "cadeiras": 1,
       "mrrPerdido": 17000,
       "contratoTotal": 51000,
-      "motivo": "Fim de contrato"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "A Cielo passou a alocar RPOs apenas nas regiões onde residem. A RPO alocada morava em São Paulo."
     },
     {
       "id": "churn_reconc_cont_cart_6",
@@ -2318,7 +2393,8 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 96000,
-      "motivo": "Fim de contrato"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Estratégia interna para realocação da RPO no RPO Virtual."
     },
     {
       "id": "churn_reconc_radix",
@@ -2329,7 +2405,8 @@
       "cadeiras": 2,
       "mrrPerdido": 34000,
       "contratoTotal": 85000,
-      "motivo": "Fim de contrato"
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Com a entrada de dois novos líderes seniores, reorganizaram a operação e as vagas diminuíram de mais de 400 para 7 em 2026."
     },
     {
       "id": "churn_stellantis_out",
@@ -2340,7 +2417,44 @@
       "cadeiras": 1,
       "mrrPerdido": 16000,
       "contratoTotal": 96000,
-      "motivo": "Fim de contrato"
+      "motivo": "Demanda / volume",
+      "detalheMotivo": "Sem demanda."
+    },
+    {
+      "id": "churn_riachuelo_caiu_20261001",
+      "cliente": "Riachuelo",
+      "alocacao": "Caiu",
+      "tipo": "downgrade",
+      "mes": "Out",
+      "dataChurn": "01/10",
+      "cadeiras": 1,
+      "mrrPerdido": 16000,
+      "contratoTotal": 80000,
+      "motivo": "Demanda"
+    },
+    {
+      "id": "churn_radix_dez_20261201",
+      "cliente": "Radix",
+      "tipo": "logo",
+      "mes": "Dez",
+      "dataChurn": "01/12",
+      "cadeiras": 3,
+      "mrrPerdido": 51000,
+      "contratoTotal": 153000,
+      "motivo": "Contexto estratégico / negócio",
+      "detalheMotivo": "Com a entrada de dois novos líderes seniores, reorganizaram a operação e as vagas diminuíram de mais de 400 para 7 em 2026."
+    },
+    {
+      "id": "churn_riachuelo_marina_20261203",
+      "cliente": "Riachuelo",
+      "alocacao": "Marina",
+      "tipo": "downgrade",
+      "mes": "Dez",
+      "dataChurn": "03/12",
+      "cadeiras": 1,
+      "mrrPerdido": 16000,
+      "contratoTotal": 80000,
+      "motivo": "Demanda"
     }
   ],
   "q1_deals": [
@@ -2865,8 +2979,11 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 1,
-      "ciclo": 2,
-      "source": "manual"
+      "ciclo": 36,
+      "source": "manual",
+      "cicloInicio": "2026-05-26",
+      "cicloAceite": "2026-07-01",
+      "cicloOrigem": "Reunião registrada no tl;dv"
     },
     {
       "id": "manual_1783345973480",
@@ -2940,8 +3057,11 @@
       "alocacoes": "1",
       "tipo": "GG",
       "semana": 10,
-      "ciclo": 0,
-      "source": "manual"
+      "ciclo": 25,
+      "source": "manual",
+      "cicloInicio": "2026-08-06",
+      "cicloAceite": "2026-08-31",
+      "cicloOrigem": "Primeiro contato e proposta"
     },
     {
       "id": "60177879370",
@@ -2954,13 +3074,16 @@
       "alocacoes": "1",
       "tipo": "GG",
       "semana": 5,
-      "ciclo": 83,
+      "ciclo": 62,
       "createdate": "2026-05-12T21:01:35.205Z",
       "mesCreate": "Mai",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-05-26",
+      "cicloAceite": "2026-07-27",
+      "cicloOrigem": "Reunião registrada no tl;dv"
     },
     {
       "id": "62044437844",
@@ -3011,13 +3134,16 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 3,
-      "ciclo": 19,
+      "ciclo": 49,
       "createdate": "2026-07-02T14:18:55.171Z",
       "mesCreate": "Jul",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 18000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-06-02",
+      "cicloAceite": "2026-07-21",
+      "cicloOrigem": "Primeiro contato confirmado"
     },
     {
       "id": "62412761486",
@@ -3030,13 +3156,16 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 2,
-      "ciclo": 13,
+      "ciclo": 1,
       "createdate": "2026-07-08T14:55:20.366Z",
       "mesCreate": "Jul",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-07-07",
+      "cicloAceite": "2026-07-08",
+      "cicloOrigem": "Proposta"
     },
     {
       "id": "62929981759",
@@ -3049,13 +3178,16 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 4,
-      "ciclo": 7,
+      "ciclo": 10,
       "createdate": "2026-07-21T19:19:58.027Z",
       "mesCreate": "Jul",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-07-14",
+      "cicloAceite": "2026-07-24",
+      "cicloOrigem": "Conversa sobre a cadeira adicional"
     },
     {
       "id": "62929981802",
@@ -3068,13 +3200,16 @@
       "alocacoes": "1",
       "tipo": "SMB",
       "semana": 4,
-      "ciclo": 7,
+      "ciclo": 12,
       "createdate": "2026-07-21T19:21:32.460Z",
       "mesCreate": "Jul",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 15000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-07-09",
+      "cicloAceite": "2026-07-21",
+      "cicloOrigem": "Proposta"
     },
     {
       "id": "62929981839",
@@ -3087,13 +3222,16 @@
       "alocacoes": "2",
       "tipo": "GG",
       "semana": 6,
-      "ciclo": 17,
+      "ciclo": 14,
       "createdate": "2026-07-21T19:22:23.397Z",
       "mesCreate": "Jul",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-07-20",
+      "cicloAceite": "2026-08-03",
+      "cicloOrigem": "Reunião registrada no tl;dv"
     },
     {
       "id": "63027950407",
@@ -3106,13 +3244,16 @@
       "alocacoes": "1",
       "tipo": "GG",
       "semana": 6,
-      "ciclo": 12,
+      "ciclo": 8,
       "createdate": "2026-07-24T15:02:09.333Z",
       "mesCreate": "Jul",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 15000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-07-24",
+      "cicloAceite": "2026-08-01",
+      "cicloOrigem": "Proposta"
     },
     {
       "id": "63433823759",
@@ -3144,13 +3285,16 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 5,
-      "ciclo": 0,
+      "ciclo": 21,
       "createdate": "2026-08-04T00:29:52.287Z",
       "mesCreate": "Ago",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-07-13",
+      "cicloAceite": "2026-08-03",
+      "cicloOrigem": "Reunião do projeto registrada no tl;dv"
     },
     {
       "id": "63676952321",
@@ -3163,13 +3307,16 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 6,
-      "ciclo": 51,
+      "ciclo": 4,
       "createdate": "2026-08-10T17:39:29.589Z",
       "mesCreate": "Ago",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 17000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-08-06",
+      "cicloAceite": "2026-08-10",
+      "cicloOrigem": "Proposta"
     },
     {
       "id": "63717556601",
@@ -3182,13 +3329,16 @@
       "alocacoes": "3",
       "tipo": "Enterprise",
       "semana": 6,
-      "ciclo": 50,
+      "ciclo": 10,
       "createdate": "2026-08-11T18:19:09.146Z",
       "mesCreate": "Ago",
       "anoCreate": 2026,
       "source": "hs",
       "mensalidade": 16000,
-      "_locked": true
+      "_locked": true,
+      "cicloInicio": "2026-07-28",
+      "cicloAceite": "2026-08-07",
+      "cicloOrigem": "Solicitação do cliente"
     },
     {
       "id": "64175235365",
@@ -3201,12 +3351,15 @@
       "alocacoes": "1",
       "tipo": "GG",
       "semana": 11,
-      "ciclo": 0,
+      "ciclo": 18,
       "createdate": "2026-08-20T18:52:21.878Z",
       "mesCreate": "Ago",
       "anoCreate": 2026,
       "source": "hs",
-      "mensalidade": 15000
+      "mensalidade": 15000,
+      "cicloInicio": "2026-08-21",
+      "cicloAceite": "2026-09-08",
+      "cicloOrigem": "Início confirmado"
     }
   ],
   "forecast_deals": [
@@ -3287,7 +3440,13 @@
     "65730733631",
     "66440424985",
     "65211167512",
-    "65664477567"
+    "65664477567",
+    "63186774909",
+    "manual_1795117352008",
+    "68392372827",
+    "60646073890",
+    "manual_1783341120002",
+    "manual_1794335997499"
   ],
   "cadeiras_extra_q": {
     "Q3": {
@@ -3773,14 +3932,22 @@
       "mensalidade": 17000,
       "canal": "REN",
       "alocacoes": "1",
-      "tipo": "Enterprise"
+      "tipo": "Enterprise",
+      "ciclo": 11,
+      "cicloInicio": "2026-09-28",
+      "cicloAceite": "2026-10-09",
+      "cicloOrigem": "Início confirmado"
     },
     "66137392498": {
       "cliente": "Cielo Fortaleza",
       "mensalidade": 17000,
       "alocacoes": "1",
       "tipo": "Enterprise",
-      "canal": "UP"
+      "canal": "UP",
+      "ciclo": 2,
+      "cicloInicio": "2026-10-13",
+      "cicloAceite": "2026-10-15",
+      "cicloOrigem": "Conversa sobre a troca de cadeira"
     },
     "67158952880": {
       "canal": "INB",
@@ -3793,7 +3960,11 @@
       "mensalidade": 16000,
       "alocacoes": "3",
       "tipo": "Enterprise",
-      "canal": "REN"
+      "canal": "REN",
+      "ciclo": 4,
+      "cicloInicio": "2026-10-30",
+      "cicloAceite": "2026-11-03",
+      "cicloOrigem": "Reunião de renovação registrada no tl;dv"
     },
     "65730733631": {
       "data": "23/10",
@@ -3802,7 +3973,11 @@
       "mensalidade": 15000,
       "tipo": "SMB",
       "alocacoes": "1",
-      "canal": "REN"
+      "canal": "REN",
+      "ciclo": 17,
+      "cicloInicio": "2026-10-06",
+      "cicloAceite": "2026-10-23",
+      "cicloOrigem": "Início confirmado"
     },
     "65740152500": {
       "mensalidade": 16000,
@@ -3813,7 +3988,11 @@
       "canal": "REN",
       "mensalidade": 17000,
       "alocacoes": "1",
-      "tipo": "Enterprise"
+      "tipo": "Enterprise",
+      "ciclo": 1,
+      "cicloInicio": "2026-11-18",
+      "cicloAceite": "2026-11-19",
+      "cicloOrigem": "Proposta"
     }
   },
   "hs_deleted": [
@@ -4021,7 +4200,7 @@
   "okr_state": {
     "input-realizado": "982000",
     "input-clientes": "0",
-    "input-duracao": "55",
+    "input-duracao": "56",
     "cac-gastos": "0",
     "chart-meta": "1800000",
     "chart-periodo": "semanas",
@@ -4029,5 +4208,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-09T21:00:09.452Z"
+  "snapshot_at": "2026-12-10T21:00:14.136Z"
 }
