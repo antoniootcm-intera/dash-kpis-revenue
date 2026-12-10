@@ -2981,7 +2981,7 @@ function renderQ3Deals() {
       <td style="text-align:center;">${cel('alocacoes', esc(String(d.alocacoes||'')), 'this.textContent.trim()')}</td>
       <td style="text-align:center;">${sel('tipo', TIPO_OPTS, d.tipo)}</td>
       <td style="text-align:center;">${cel('semana', esc(String(d.semana||'')), 'this.textContent.trim()')}</td>
-      <td style="font-weight:600;color:${cicloCor};text-align:center;">${cel('ciclo', ciclo > 0 ? ciclo : '0', 'parseInt(this.textContent)||0')}</td>
+      <td style="font-weight:600;color:${cicloCor};text-align:center;" ${_atributoCicloDocumentado(d)}>${cel('ciclo', ciclo > 0 ? ciclo : '0', 'parseInt(this.textContent)||0')}</td>
       <td class="no-print admin-only" style="text-align:center;">
         <button onclick="removeQ3Deal(${i})" style="color:#fca5a5;font-weight:700;font-size:13px;background:none;border:none;cursor:pointer;"
           onmouseover="this.style.color='#dc2626'" onmouseout="this.style.color='#fca5a5'">✕</button>
@@ -4998,6 +4998,10 @@ window.addEventListener('DOMContentLoaded', () => {
   _forecastEbanxUmaVez();
   _forecastStefaniniUmaVez();
   if (_deloitteFechadosUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
+  _atualizarChurnPelaListaUmaVez();
+  const carteiraReconciliada = _reconciliarContratosDezembroUmaVez();
+  if (_atualizarMotivosChurnDoTimeUmaVez() || carteiraReconciliada) renderContratos();
+  if (_atualizarCiclosDocumentadosUmaVez()) renderTable();
   renderCadeiras(); // +3m/+5m pela duração
   _backupLocalEmDisco('load');
 
@@ -6193,7 +6197,7 @@ function renderTable() {
           ${Array.from({length:13},(_,i)=>i+1).map(s=>`<option value="${s}" ${normSemana(row.semana)==s?'selected':''}>Sem ${s}</option>`).join('')}
         </select>
       </td>
-      <td class="px-3 py-2 text-right">
+      <td class="px-3 py-2 text-right" ${_atributoCicloDocumentado(row)}>
         <span contenteditable="true" onblur="updateCell(${i},'ciclo',parseInt(this.textContent)||0)">${row.ciclo > 0 ? row.ciclo : '—'}</span>
       </td>
       <td class="px-3 py-2 text-center no-print admin-only">
@@ -7143,12 +7147,17 @@ function saveCadeirasState() {
 let _cadFiltDur = null; // null = todos
 let _cadFiltVence = null; // null = todos · número = vencer em até N dias
 
-// Retorna quantos dias faltam para a vigência (último dia do mês). Negativo = já venceu.
-function vigenciaDiasParaVencer(str) {
+// Usa a data completa quando disponível, com a vigência mensal como fallback.
+function vigenciaDiasParaVencer(str, fim) {
   const vig = parseVigencia(str);
-  if (!vig) return Infinity;
-  // Último dia do mês de vigência
-  const exp = new Date(vig.year, vig.month + 1, 0);
+  const data = /^\d{2}\/\d{2}\/\d{4}$/.test(fim || '') ? fim.split('/').map(Number) : null;
+  let exp = vig ? new Date(vig.year, vig.month + 1, 0) : null;
+  if (data) {
+    const [dia, mes, ano] = data;
+    const exata = new Date(ano, mes - 1, dia);
+    if (exata.getDate() === dia && exata.getMonth() === mes - 1) exp = exata;
+  }
+  if (!exp) return Infinity;
   const hoje = new Date();
   hoje.setHours(0,0,0,0);
   return Math.round((exp - hoje) / (1000 * 60 * 60 * 24));
@@ -7321,7 +7330,7 @@ function renderCadeiras() {
     );
   }
   if (_cadFiltVence !== null) {
-    linhasFiltradas = linhasFiltradas.filter(({ r }) => vigenciaDiasParaVencer(r.vigencia) <= _cadFiltVence);
+    linhasFiltradas = linhasFiltradas.filter(({ r }) => vigenciaDiasParaVencer(r.vigencia, r.dataInicio) <= _cadFiltVence);
   }
 
   const countEl = document.getElementById('filt-dur-count');
@@ -7708,8 +7717,8 @@ function sortContratos(key) {
     let va, vb;
     if (key === 'vigencia') {
       // Ordena por dias para vencer (menor → primeiro)
-      va = vigenciaDiasParaVencer(a.vigencia);
-      vb = vigenciaDiasParaVencer(b.vigencia);
+      va = vigenciaDiasParaVencer(a.vigencia, a.fim);
+      vb = vigenciaDiasParaVencer(b.vigencia, b.fim);
     } else {
       va = (a[key] || '').toLowerCase();
       vb = (b[key] || '').toLowerCase();
@@ -7738,7 +7747,7 @@ function renderContratos() {
   const indexed = contratosRows.map((r, i) => ({ r, i }));
   const visible = _contFiltVence === null
     ? indexed
-    : indexed.filter(({ r }) => vigenciaDiasParaVencer(r.vigencia) <= _contFiltVence);
+    : indexed.filter(({ r }) => vigenciaDiasParaVencer(r.vigencia, r.fim) <= _contFiltVence);
 
   const countEl = document.getElementById('filt-vence-cont-count');
   if (countEl) countEl.textContent = _contFiltVence !== null
@@ -7746,6 +7755,9 @@ function renderContratos() {
 
   visible.forEach(({ r: row, i }) => {
     const tr = document.createElement('tr');
+    if (row.observacao) tr.title = row.observacao;
+    const dias = row.fimPrevisto ? vigenciaDiasParaVencer(row.vigencia, row.fim) : Infinity;
+    const prazo = dias < 0 ? 'Expirado' : dias === 0 ? 'Vence hoje' : dias <= 90 ? `${dias} dias para finalizar` : 'Em acompanhamento';
 
     // Tipo — badge clicável (cycle)
     const TIPO_CYCLE = ['', 'Ordem de Compra', 'Contrato Assinado', 'Sem Contrato'];
@@ -7769,15 +7781,18 @@ function renderContratos() {
     tr.innerHTML = `
       <td class="px-2 py-2 font-semibold" style="color:var(--text);">
         <span contenteditable="true" class="cont-cell" onblur="updateContratoCell(${i},'cliente',this.textContent.trim())">${esc(row.cliente||'')}</span>
+        ${row.nomeContrato ? `<span class="block text-xs font-normal" style="color:var(--muted);">${esc([row.nomeContrato, row.tipoVenda].filter(Boolean).join(' · '))}</span>` : ''}
       </td>
       <td class="px-2 py-2 text-xs" style="color:var(--text2);">
         <span contenteditable="true" class="cont-cell" onblur="updateContratoCell(${i},'vigencia',this.textContent.trim())">${esc(row.vigencia||'')}</span>
+        ${Number.isFinite(dias) ? `<span class="block" style="color:var(--muted);">${prazo}</span>` : ''}
       </td>
       <td class="px-2 py-2 text-center text-xs">
         <span contenteditable="true" class="cont-cell" onblur="updateContratoCell(${i},'inicio',this.textContent.trim())">${esc(row.inicio||'')}</span>
       </td>
       <td class="px-2 py-2 text-center text-xs">
         <span contenteditable="true" class="cont-cell" onblur="updateContratoCell(${i},'fim',this.textContent.trim())">${esc(row.fim||'')}</span>
+        ${row.fimPrevisto && row.fimPrevisto !== row.fim ? `<span class="block" style="color:var(--muted);">Previsto ${esc(row.fimPrevisto)}</span>` : ''}
       </td>
       <td class="px-2 py-2 text-center">
         <select class="cont-dur" onchange="updateContratoCell(${i},'duracao',this.value?parseInt(this.value):null)">
@@ -8000,7 +8015,7 @@ function _encLinhas() {
   contratosEncerrados.forEach((e, k) => {
     if (e.status !== 'renovado') return;
     const cad = parseInt(e.cadeiras) || 0;
-    linhas.push({ status: 'renovado', cliente: e.cliente, data: e.dataSaida || '', mes: e.mesSaida || '',
+    linhas.push({ status: 'renovado', cliente: e.nomeContrato || e.cliente, data: e.dataSaida || '', mes: e.mesSaida || '',
       cadeiras: cad, mrr: (parseFloat(e.valorRPO) || 0) * cad, total: parseFloat(e.valorTotal) || 0,
       motivo: e.historico ? 'Renovado (atualizado na mesma linha)' : 'Renovado', encIdx: k, temSnap: !e.historico });
   });
@@ -8085,7 +8100,9 @@ function importarContratosDeCADEIRAS() {
 
   // Agrupa por cliente + vigência (cada combinação = um contrato distinto)
   const grupos = {};
+  const vinculados = new Set(contratosRows.map(c => c.id));
   cadeirasRows.forEach(r => {
+    if (r.carteiraInativa || vinculados.has(r.contratoId)) return;
     const cliente = (r.cliente || '').trim();
     const vigencia = (r.vigencia || '').trim();
     if (!cliente) return;
@@ -8293,6 +8310,226 @@ function _backupLocalEmDisco(label) {
   };
   fetch('/__backup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(snap) })
     .catch(() => {});
+}
+
+function _atributoCicloDocumentado(row) {
+  if (!row.cicloInicio || !row.cicloAceite) return '';
+  const dias = (Date.parse(row.cicloAceite) - Date.parse(row.cicloInicio)) / 86400000;
+  if (dias !== Number(row.ciclo)) return '';
+  const origem = row.cicloOrigem ? ' (' + row.cicloOrigem + ')' : '';
+  const data = iso => iso.split('-').reverse().join('/');
+  const rotulo = 'Início ' + data(row.cicloInicio) + origem + ' · Aceite ' + data(row.cicloAceite);
+  return 'title="' + esc(rotulo).replace(/"/g, '&quot;') + '"';
+}
+
+// A data do aceite usada no ciclo pode anteceder o fechamento lançado em vendas.
+function _atualizarCiclosDocumentadosUmaVez() {
+  const flag = 'ciclos_documentados_20261210_v2';
+  const backupKey = 'backup_pre_ciclos_documentados_20261210';
+  if (localStorage.getItem(flag) === 'true') return false;
+
+  const marcos = new Map([
+    // Q3
+    ['manual_1783341120002', ['2026-05-26', '2026-07-01', 'Reunião registrada no tl;dv']],
+    ['manual_1788467102111', ['2026-08-06', '2026-08-31', 'Primeiro contato e proposta']],
+    ['60177879370', ['2026-05-26', '2026-07-27', 'Reunião registrada no tl;dv']],
+    ['62045445921', ['2026-06-02', '2026-07-21', 'Primeiro contato confirmado']],
+    ['62412761486', ['2026-07-07', '2026-07-08', 'Proposta']],
+    ['62929981759', ['2026-07-14', '2026-07-24', 'Conversa sobre a cadeira adicional']],
+    ['62929981802', ['2026-07-09', '2026-07-21', 'Proposta']],
+    ['62929981839', ['2026-07-20', '2026-08-03', 'Reunião registrada no tl;dv']],
+    ['63027950407', ['2026-07-24', '2026-08-01', 'Proposta']],
+    ['63433823762', ['2026-07-13', '2026-08-03', 'Reunião do projeto registrada no tl;dv']],
+    ['63676952321', ['2026-08-06', '2026-08-10', 'Proposta']],
+    ['63717556601', ['2026-07-28', '2026-08-07', 'Solicitação do cliente']],
+    ['64175235365', ['2026-08-21', '2026-09-08', 'Início confirmado']],
+    // Q4
+    ['manual_cielo_caiane_ren_20261013', ['2026-10-07', '2026-10-13', 'Contato de renovação']],
+    ['manual_1794335997499', ['2026-09-30', '2026-10-06', 'Reunião registrada no tl;dv']],
+    ['65211167512', ['2026-09-28', '2026-10-09', 'Início confirmado']],
+    ['65730733631', ['2026-10-06', '2026-10-23', 'Início confirmado']],
+    ['66137392498', ['2026-10-13', '2026-10-15', 'Conversa sobre a troca de cadeira']],
+    ['66440424985', ['2026-10-30', '2026-11-03', 'Reunião de renovação registrada no tl;dv']],
+    ['68392372827', ['2026-11-18', '2026-11-19', 'Proposta']],
+    ['manual_1795117352008', ['2026-11-09', '2026-11-19', 'Proposta escrita']],
+    ['manual_deloitte_up_20261207', ['2026-12-02', '2026-12-04', 'Proposta']],
+  ]);
+  const ids = new Set([...Q3_DEALS, ...tableRows].map(row => String(row.id)));
+  if ([...marcos.keys()].some(id => !ids.has(id))) return false;
+
+  const overrides = { ...hsOverrides };
+  const atualizar = (row, trimestreAtual) => {
+    const registrado = marcos.get(String(row.id));
+    if (!registrado) return row;
+    const [cicloInicio, cicloAceite, cicloOrigem] = registrado;
+    const ciclo = (Date.parse(cicloAceite) - Date.parse(cicloInicio)) / 86400000;
+    const dados = { ciclo, cicloInicio, cicloAceite, cicloOrigem };
+    if (trimestreAtual && row.source === 'hs') overrides[row.id] = { ...overrides[row.id], ...dados };
+    return { ...row, ...dados };
+  };
+  const q3 = Q3_DEALS.map(row => atualizar(row, false));
+  const q4 = tableRows.map(row => atualizar(row, true));
+  try {
+    if (!localStorage.getItem(backupKey)) localStorage.setItem(backupKey, JSON.stringify({
+      q3_deals: Q3_DEALS, table_rows: tableRows, hs_overrides: hsOverrides,
+    }));
+    localStorage.setItem('q3_deals', JSON.stringify(q3));
+    localStorage.setItem('table_rows', JSON.stringify(q4));
+    localStorage.setItem('hs_overrides', JSON.stringify(overrides));
+    localStorage.setItem(flag, 'true');
+  } catch (e) {
+    log.error('localstorage.write.failed', { key: flag }, e);
+    return false;
+  }
+  Q3_DEALS = q3;
+  tableRows = q4;
+  hsOverrides = overrides;
+  return true;
+}
+
+// Aplica a conferência de 10/12 à carteira operacional. As vendas e o churn têm
+// seus próprios registros, inclusive quando o ciclo ou a quantidade muda.
+function _reconciliarContratosDezembroUmaVez() {
+  const flag = 'carteira_reconciliada_20261210';
+  const backupKey = 'backup_pre_carteira_20261210';
+  if (localStorage.getItem(flag) === 'true') return false;
+
+  const vigencia = fim => {
+    const [, mes, ano] = fim.split('/');
+    const nome = new Date(Number(ano), Number(mes) - 1, 1).toLocaleString('pt-BR', { month: 'long' });
+    return nome + '/' + ano;
+  };
+  const ativos = new Map(contratosRows.map(c => [c.id, c]));
+  const cadeiras = new Map(cadeirasRows.map(c => [c.id, c]));
+  const fimABI = ['18/12/2026', '18/12/2026', '18/12/2026', '23/12/2026', '23/12/2026', '26/12/2026'];
+  // ID do contrato, IDs das cadeiras, nome, vertical, referência, tipo, início, prazo, fim previsto, fim efetivo, ajustes.
+  const carteira = [
+    ['cont_manual_1795117352008', ['cad_cart_9_2', 'cad_cart_9_3'], 'Riachuelo VI', '', 'VI', 'Renovação', '24/06/2026', 6, '24/12/2026', '02/01/2027',
+      { tipoContrato: 'Ordem de Compra', observacao: 'Ciclo operacional de seis meses. A venda de R$ 32 mil cobre um mês de prorrogação para duas cadeiras.' }],
+    ['cont_cart_27', ['cad_cart_27_0'], 'Olist III', '', 'III', 'Resgate', '03/09/2026', 3, '03/12/2026', '11/12/2026',
+      { dealId: 'manual_1788467102111' }],
+    ['cont_cart_2', ['cad_cart_2_0'], 'Boticário II', '', 'II', 'Renovação', '11/05/2026', 5, '11/10/2026', '15/01/2027',
+      { observacao: 'Uma cadeira de crédito. Prorrogação em cortesia a partir de 14/12/2026.' }],
+    ['cont_cart_28', ['cad_cart_28_0', 'cad_cart_28_1'], 'Boticário III', '', 'III', 'Expansão', '13/08/2026', 4, '13/12/2026', '15/01/2027',
+      { observacao: 'Duas cadeiras na carteira atual. O valor vendido cobriu três cadeiras no ciclo original. Prorrogação em cortesia a partir de 14/12/2026.' }],
+    ['cont_cart_10', Array.from({ length: 6 }, (_, i) => 'cad_cart_10_' + i), 'ABI V', '', 'V', 'Renovação', '16/07/2026', 5, '16/12/2026', '26/12/2026',
+      { observacao: 'Fim por cadeira: três em 18/12, duas em 23/12 e uma em 26/12.' }],
+    ['cont_cart_25', ['cad_cart_25_0'], 'Ebanx IV', '', 'IV', 'Renovação', '18/08/2026', 4, '18/12/2026', '24/12/2026',
+      { dealId: 'manual_1783345973480' }],
+    ['cont_cart_29', ['cad_cart_29_0'], 'Localiza II', '', 'II', 'Renovação', '31/08/2026', 4, '31/12/2026', '31/12/2026',
+      { dealId: 'manual_1794586311155' }],
+    ['cont_cart_12', ['cad_cart_12_0'], 'Caffeine Army II', '', 'II', 'Renovação', '18/06/2026', 6, '18/12/2026', '13/01/2027'],
+    ['cont_cart_17', ['cad_cart_17_0'], 'Caffeine Army MKT/Growth II', 'MKT/Growth', 'II', 'Renovação', '26/10/2026', 3, '26/01/2027', '20/02/2027',
+      { dealId: '65730733631' }],
+    ['cont_cart_16', ['cad_cart_16_0'], 'Cielo Tech II', 'Tech', 'II', 'Renovação', '29/10/2026', 3, '29/01/2027', '06/02/2027',
+      { dealId: '65211167512' }],
+    ['cont_cart_23', ['cad_cart_23_0'], 'Banco Inter I', '', 'I', 'Expansão', '10/08/2026', 6, '10/02/2027', '18/02/2027'],
+    ['cont_cart_21', ['cad_cart_21_0'], 'GPE II', '', 'II', 'Renovação', '17/08/2026', 6, '17/02/2027', '05/03/2027'],
+    ['cont_cart_26', ['cad_cart_26_0'], 'RNP V', '', 'V', 'Renovação', '11/08/2026', 6, '11/02/2027', '19/02/2027',
+      { dealId: 'manual_1785845227231' }],
+    ['cont_cart_18', ['cad_cart_18_0'], 'Jeitto VIII', '', 'VIII', 'Renovação', '20/07/2026', 6, '20/01/2027', '20/02/2027',
+      { dealId: 'manual_1783877670287' }],
+    ['cont_65740152500', ['cad_hs_65740152500'], 'Deloitte Mapeamento II', 'Mapeamento', 'II', 'Expansão', '16/11/2026', 3, '16/02/2027', '27/02/2027',
+      { valorRPO: 16000, observacao: 'Vínculo provável com a venda Deloitte de 10/11, de R$ 48 mil.' }],
+    ['cont_cart_11', ['cad_cart_11_0'], 'Facta Promotora Tech IV', 'Tech', 'IV', 'Renovação', '18/09/2026', 6, '18/03/2027', '31/03/2027',
+      { dealId: '64175235365' }],
+    ['cont_66137392498', ['cad_hs_66137392498'], 'Cielo No/Ne I', 'No/Ne', 'I', 'Expansão', '03/11/2026', 6, '03/05/2027', '11/05/2027',
+      { observacao: 'Correspondência provável com o negócio Cielo Fortaleza, de R$ 102 mil. A identificação comercial da vertical precisa de confirmação.' }],
+    ['cont_cart_1', ['cad_cart_1_0'], 'Facta Promotora V', '', 'V', 'Renovação', '16/03/2026', 12, '16/03/2027', '05/04/2027'],
+    ['cont_cart_5', ['cad_cart_5_0'], 'Cielo POA I', 'POA', 'I', 'Expansão', '27/10/2026', 6, '27/04/2027', '23/05/2027',
+      { dealId: 'manual_cielo_caiane_ren_20261013', observacao: 'Expansão no controle operacional. A venda de 13/10 está lançada como renovação.' }],
+    ['cont_cart_7', ['cad_cart_7_0', 'cad_cart_7_1', 'cad_cart_7_2'], 'Renner Varejo II', 'Varejo', 'II', 'Renovação', '04/12/2026', 3, '04/03/2027', '25/03/2027',
+      { dealId: '66440424985' }],
+    ['cont_cart_4', ['cad_cart_4_0'], 'Cielo II', '', 'II', 'Renovação', '11/05/2026', 12, '11/05/2027', '28/05/2027',
+      { dealId: 'manual_1778359450540' }],
+    ['cont_67158952880', ['cad_hs_67158952880'], 'FiberHome I', '', 'I', 'Novo', '03/11/2026', 3, '03/02/2027', '15/02/2027',
+      { observacao: 'Ano do fim com acréscimos corrigido para 2027 a partir do início de novembro de 2026.' }],
+    ['cont_68392372827', ['cad_cart_8_0'], 'Cielo CO II', 'CO', 'II', 'Renovação', '03/12/2026', 6, '02/06/2027', '02/06/2027',
+      { valorRPO: 17000, tipoContrato: 'Ordem de Compra', observacao: 'Prazo de seis meses até 02/06/2027 conforme aceite da renovação.' }],
+    ['cont_cart_0', ['cad_cart_0_0'], 'Deloitte III', '', 'III', 'Renovação', '14/11/2026', 12, '14/11/2027', '14/11/2027',
+      { dealId: 'manual_deloitte_ren_20261207' }],
+    ['cont_manual_deloitte_up_20261207', ['cad_hs_manual_deloitte_up_20261207'], 'Deloitte TAX II', 'TAX', 'II', 'Renovação', '08/12/2026', 3, '08/03/2027', '15/03/2027',
+      { cliente: 'Deloitte', observacao: 'Renovação no controle operacional. A venda de R$ 45 mil está lançada como upsell.' }],
+    ['cont_cart_13', ['cad_cart_13_0'], 'Banco Inter I', '', 'I', 'Novo', '22/07/2026', 12, '22/07/2027', '30/07/2027',
+      { dealId: '', observacao: 'Vinculado à venda de R$ 204 mil em 26/06/2026 no Q2, sem ID de negócio no histórico.' }],
+  ];
+  if (carteira.some(([id, ids]) => !ativos.has(id) || ids.some(cadId => !cadeiras.has(cadId)))) return false;
+
+  const encerrados = contratosEncerrados.slice();
+  const arquivar = (id, dealId, nomeContrato, patch) => {
+    const i = encerrados.findIndex(c => c.id === id && (c.dealId || '') === dealId && c.status === 'renovado');
+    const anterior = i >= 0 ? encerrados[i] : ativos.get(id);
+    if (!anterior) return;
+    const fim = patch.fim;
+    const mesSaida = MESES_CHURN[Number(fim.split('/')[1]) - 1];
+    const ciclo = { ...anterior, ...patch, nomeContrato, status: 'renovado', historico: true, dataSaida: fim, mesSaida };
+    if (i >= 0) encerrados[i] = ciclo;
+    else encerrados.push(ciclo);
+  };
+  arquivar('cont_cart_7', '60177578299', 'Renner Varejo II', {
+    inicio: '27/05/2026', fimPrevisto: '27/11/2026', fim: '07/12/2026', vigencia: 'dezembro/2026',
+  });
+  arquivar('cont_cart_8', '60236781075', 'Cielo CO I', {
+    inicio: '01/06/2026', fimPrevisto: '01/12/2026', fim: '02/12/2026', vigencia: 'dezembro/2026',
+  });
+  arquivar('cont_cart_9', '', 'Riachuelo VI', { inicio: '24/06/2026', fim: '28/11/2026' });
+
+  carteira.forEach(([id, ids, nomeContrato, vertical, referencia, tipoVenda, inicio, duracao, fimPrevisto, fim, detalhes]) => {
+    const contrato = { ...ativos.get(id), ...detalhes, nomeContrato, vertical, referencia, tipoVenda,
+      inicio, duracao, fimPrevisto, fim, vigencia: vigencia(fim), cadeiras: ids.length };
+    ativos.set(id, contrato);
+    ids.forEach((cadId, i) => {
+      const cadeira = cadeiras.get(cadId);
+      const dataFim = id === 'cont_cart_10' ? fimABI[i] : fim;
+      const meses = cadeira.meses.slice();
+      meses[11] = dataFim.endsWith('/2026') ? 'DESALOCAÇÃO' : 'ATIVO';
+      cadeiras.set(cadId, { ...cadeira, contratoId: id, dealId: contrato.dealId, cliente: contrato.cliente,
+        dataInicio: dataFim, vigencia: vigencia(dataFim), duracao, meses });
+    });
+  });
+
+  const sairDaCarteira = (id, data) => {
+    const cadeira = cadeiras.get(id);
+    if (!cadeira) return;
+    const meses = cadeira.meses.slice();
+    meses[11] = 'DESALOCADO';
+    const fim = data ? { dataInicio: data, vigencia: vigencia(data) } : {};
+    cadeiras.set(id, { ...cadeira, ...fim, carteiraInativa: true, meses });
+  };
+  sairDaCarteira('cad_cart_28_2');
+  const radixSaiu = churnRows.some(c => c.id === 'churn_radix_dez_20261201' && c.cadeiras === 3);
+  if (radixSaiu) {
+    ['cad_cart_22_0', 'cad_cart_22_1', 'cad_cart_22_2'].forEach(id => sairDaCarteira(id, '01/12/2026'));
+    ['cont_radix_0', 'cont_radix_1', 'cont_radix_2', 'cont_manual_1794335997499'].forEach(id => ativos.delete(id));
+  }
+  ['cont_cart_8', 'cont_cart_9', 'cont_manual_1794586311155', 'cont_63186774909'].forEach(id => ativos.delete(id));
+
+  const ignorados = _dealsIgnorados();
+  const dealsAnteriores = ['60177578299', '60236781075', '60646073890', 'manual_1783341120002', '63186774909', '63433823759'];
+  if (radixSaiu) dealsAnteriores.push('manual_1794335997499');
+  const estado = {
+    contratos_rows: [...ativos.values()],
+    cadeiras_rows: [...cadeiras.values()],
+    contratos_encerrados: encerrados,
+    deals_ignorados: [...new Set([...ignorados, ...dealsAnteriores])],
+  };
+  try {
+    if (!localStorage.getItem(backupKey)) localStorage.setItem(backupKey, JSON.stringify({
+      contratos_rows: contratosRows, cadeiras_rows: cadeirasRows, contratos_encerrados: contratosEncerrados, deals_ignorados: [...ignorados],
+    }));
+    // Grava o histórico antes de retirar ciclos dos ativos, para poder repetir em caso de falha.
+    ['contratos_encerrados', 'cadeiras_rows', 'deals_ignorados', 'contratos_rows'].forEach(key => {
+      localStorage.setItem(key, JSON.stringify(estado[key]));
+    });
+    localStorage.setItem(flag, 'true');
+  } catch (e) {
+    log.error('localstorage.write.failed', { key: flag }, e);
+    return false;
+  }
+  contratosRows = estado.contratos_rows;
+  cadeirasRows = estado.cadeiras_rows;
+  contratosEncerrados = encerrados;
+  return true;
 }
 
 // Roda uma vez (05/10/2026): alinha Contratos, Cadeiras e o churn do Q3 com a
@@ -9012,6 +9249,132 @@ function saveChurnState() {
   catch(e) { log.error('localstorage.write.failed', { key:'churn_rows', rows: churnRows.length }, e); }
 }
 
+// Aplica os motivos da lista de dezembro aos registros correspondentes e lança as saídas faltantes.
+function _atualizarChurnPelaListaUmaVez() {
+  const flag = 'churn_lista_20261210';
+  if (!churnRows.length || localStorage.getItem(flag) === 'true') return;
+
+  const motivos = [
+    ['churn_1779566127660', 'Mudança de estratégia', 'Mudança de estratégia | Questões internas'], // VR
+    ['churn_1779568747102', 'Sem volume', 'Mudança de estratégia | Contratação interna'], // Digix
+    ['churn_1781817158575', 'Removido do controle de contratos', 'Sem FIT com o nosso modelo de negócio'], // Frete.com
+    ['churn_1783877846956', 'Fim de contrato', 'Mudança de estratégia | Contratação interna'], // CSU
+    ['churn_cart_0', 'Fim de contrato', 'BUDGET'], // Alloha
+    ['churn_cart_3', 'Fim de contrato', 'RPO saiu do projeto e o projeto foi encerrado'], // Riachuelo Natal
+    ['churn_1790977441429_4', 'Fim de contrato', 'Demanda'], // Renner Corp, agosto
+    ['churn_stefanini_Ago', 'Fim de contrato', 'Internalização'],
+    ['churn_stellantis_out', 'Fim de contrato', 'Demanda'],
+    ['churn_reconc_cont_cart_20', 'Fim de contrato', 'BUDGET'], // Odontoprev
+    ['churn_reconc_radix', 'Fim de contrato', 'Demanda'], // Radix, novembro
+    ['churn_reconc_cont_cart_24', 'Fim de contrato', 'Mudança de estratégia'], // Cielo Sul
+    ['churn_reconc_cont_cart_6', 'Fim de contrato', 'Insatisfação'], // Doctoralia
+  ];
+  const novos = [
+    { id:'churn_riachuelo_caiu_20261001', cliente:'Riachuelo', alocacao:'Caiu', tipo:'downgrade', mes:'Out',
+      dataChurn:'01/10', cadeiras:1, mrrPerdido:16000, contratoTotal:80000, motivo:'Demanda' },
+    { id:'churn_radix_dez_20261201', cliente:'Radix', tipo:'logo', mes:'Dez',
+      dataChurn:'01/12', cadeiras:3, mrrPerdido:51000, contratoTotal:153000, motivo:'Demanda' },
+    { id:'churn_riachuelo_marina_20261203', cliente:'Riachuelo', alocacao:'Marina', tipo:'downgrade', mes:'Dez',
+      dataChurn:'03/12', cadeiras:1, mrrPerdido:16000, contratoTotal:80000, motivo:'Demanda' },
+  ];
+
+  const atualizados = churnRows.slice();
+  motivos.forEach(([id, anterior, motivo]) => {
+    const i = atualizados.findIndex(c => c.id === id && c.motivo === anterior);
+    if (i >= 0) atualizados[i] = { ...atualizados[i], motivo };
+  });
+  novos.forEach(saida => {
+    const existe = atualizados.some(c => c.id === saida.id ||
+      (c.cliente === saida.cliente && c.mes === saida.mes && c.dataChurn === saida.dataChurn && c.tipo === saida.tipo));
+    if (!existe) atualizados.push(saida);
+  });
+
+  try {
+    localStorage.setItem('churn_rows', JSON.stringify(atualizados));
+    churnRows = atualizados;
+    localStorage.setItem(flag, 'true');
+  } catch(e) {
+    log.error('localstorage.write.failed', { key:'churn_rows', rows: atualizados.length }, e);
+  }
+}
+
+// Categorias e relato do time, associados aos registros do dash por ID.
+function _atualizarMotivosChurnDoTimeUmaVez() {
+  const flag = 'churn_motivos_time_20261210';
+  const backupKey = 'backup_pre_churn_motivos_time_20261210';
+  if (localStorage.getItem(flag) === 'true') return false;
+
+  const estrategia = 'Contexto estratégico / negócio';
+  const demanda = 'Demanda / volume';
+  const internalizacao = 'Internalização';
+  const performance = 'Performance / experiência do serviço';
+  const notaRadix = 'Com a entrada de dois novos líderes seniores, reorganizaram a operação e as vagas diminuíram de mais de 400 para 7 em 2026.';
+  const notaXP = 'Insatisfação com o serviço, conforme a nota do time para XP III.';
+  const motivos = new Map([
+    ['churn_1779565077256', [estrategia, 'Cliente passando por layoff. Marcela, coordenadora e ponto de contato, estava sobrecarregada. A orientação era cortar parceiros e investimentos.']],
+    ['churn_1779564986998', [internalizacao, 'Internalização da RPO.']],
+    ['churn_1779565600975', [estrategia, 'A Stellantis elogiou o trabalho e a parceria e decidiu não renovar por estratégia.']],
+    ['churn_1779566035084', [demanda, 'Sem demanda.']],
+    ['churn_1779566058905', [demanda, 'Sem demanda.']],
+    ['churn_1779565615728', [performance, notaXP]],
+    ['churn_1779565742525', [performance, notaXP]],
+    ['churn_1779565961162', [performance, notaXP]],
+    ['churn_1779566127660', [estrategia, 'A VR decidiu não renovar. Segundo o cliente, um decreto federal mudou a estratégia do ano e reduziu a previsão de vagas.']],
+    ['churn_1779566191299', [demanda, 'Sem demanda.']],
+    ['churn_1779566168776', [demanda, 'Congelamento de vagas.']],
+    ['churn_1779569302890', [performance, 'O cliente já havia tido experiências negativas com consultorias. O time identificou gargalos no processo seletivo, buscou referências e ajudou a adotar novas práticas de R&S. A baixa flexibilidade dos processos dificultou atingir o resultado esperado. O cliente avaliou positivamente a atuação, mas decidiu não renovar.']],
+    ['churn_1779731471467', [estrategia, 'O projeto previsto foi cancelado e a demanda ficou reduzida.']],
+    ['churn_1783902578110', [internalizacao, 'Internalização do processo de recrutamento.']],
+    ['churn_1779568747102', [demanda, 'Sem demanda.']],
+    ['churn_1779568708312', [performance, 'Cliente com vagas complexas e gargalos internos acentuados.']],
+    ['churn_1779568688645', [estrategia, 'Mudança no contexto da área de recrutamento interna do cliente.']],
+    ['churn_1783877900287', [demanda, 'Congelamento de vagas.']],
+    ['churn_1781817158575', [estrategia, 'Demanda urgente e crítica, com pouco fit com o modelo do serviço. O modelo de trabalho sem formato híbrido ou presencial já havia motivado um churn anterior.']],
+    ['churn_1783877846956', [internalizacao, 'Cliente decidiu internalizar o time de recrutamento.']],
+    ['churn_cart_0', [estrategia, 'Sem budget.']],
+    ['churn_1790977441429_0', [estrategia, 'Projeto pontual com finalização prevista.']],
+    ['churn_1790977441429_4', [estrategia, 'Sem budget.']],
+    ['churn_cart_3', [estrategia, 'Vaga específica em Natal, com dificuldade para encontrar RPO disponível. A pessoa alocada pediu desligamento e o cliente desistiu da reposição.']],
+    ['churn_1790977441429_8', [internalizacao, 'Internalização da RPO.']],
+    ['churn_stefanini_Ago', [internalizacao, 'Internalização da RPO.']],
+    ['churn_stellantis_out', [demanda, 'Sem demanda.']],
+    ['churn_reconc_cont_cart_20', [estrategia, 'A interlocutora informou que precisava do serviço, mas a decisão sobre a continuidade vinha da liderança e ela tinha pouca influência.']],
+    ['churn_reconc_cont_cart_24', [estrategia, 'A Cielo passou a alocar RPOs apenas nas regiões onde residem. A RPO alocada morava em São Paulo.']],
+    ['churn_reconc_cont_cart_6', [estrategia, 'Estratégia interna para realocação da RPO no RPO Virtual.']],
+    ['churn_1792498283663', [demanda, 'A demanda era para um projeto pontual de três meses.']],
+    ['churn_1792498304263', [demanda, 'Vagas congeladas por queda na base de clientes da Venturus.']],
+    ['churn_reconc_radix', [estrategia, notaRadix]],
+    ['churn_radix_dez_20261201', [estrategia, notaRadix]],
+  ]);
+  const ids = new Set(churnRows.map(row => row.id));
+  if ([...motivos.keys()].some(id => !ids.has(id))) return false;
+
+  const atualizados = churnRows.map(row => {
+    const dados = motivos.get(row.id);
+    if (!dados) return row;
+    const [motivo, detalheMotivo] = dados;
+    return { ...row, motivo, detalheMotivo };
+  });
+  const carteira = contratosRows.map(row => row.id === 'cont_cart_29'
+    ? { ...row, observacao: 'Saída prevista para dezembro por internalização da RPO, conforme a lista do time.' }
+    : row);
+
+  try {
+    if (!localStorage.getItem(backupKey)) localStorage.setItem(backupKey, JSON.stringify({
+      churn_rows: churnRows, contratos_rows: contratosRows,
+    }));
+    localStorage.setItem('churn_rows', JSON.stringify(atualizados));
+    localStorage.setItem('contratos_rows', JSON.stringify(carteira));
+    localStorage.setItem(flag, 'true');
+  } catch (e) {
+    log.error('localstorage.write.failed', { key: flag }, e);
+    return false;
+  }
+  churnRows = atualizados;
+  contratosRows = carteira;
+  return true;
+}
+
 // Filtros por quarter (estado de UI)
 let _churnFilter = { Q1:'all', Q2:'all', Q3:'all', Q4:'all' };
 
@@ -9084,6 +9447,9 @@ const TIPO_CHURN_CFG = {
 
 const MOTIVOS_CHURN = [
   'Internalização',
+  'Contexto estratégico / negócio',
+  'Demanda / volume',
+  'Performance / experiência do serviço',
   'Sem volume',
   'Performance ruim',
   'Trocou de fornecedor',
@@ -9156,6 +9522,7 @@ function renderChurn() {
       <tr>
         <td class="px-3 py-2 font-semibold" style="color:var(--text);">
           <span contenteditable="true" class="churn-cell" onblur="updateChurnCell(${i},'cliente',this.textContent.trim())">${esc(row.cliente||'')}</span>
+          ${row.alocacao ? `<span class="block text-xs font-normal" style="color:var(--muted);">Cadeira de ${esc(row.alocacao)}</span>` : ''}
         </td>
         <td class="px-2 py-2 text-center">
           <span onclick="cycleChurnTipo(${i})" title="Clique para alternar Conta/Downgrade"
@@ -9188,6 +9555,10 @@ function renderChurn() {
               <option value="__outro__" ${isCustom?'selected':''}>${isCustom ? '✏️ ' + esc(m) : 'Outro…'}</option>
             </select>`;
           })()}
+          ${row.detalheMotivo ? `<details class="mt-1">
+            <summary style="cursor:pointer;color:var(--muted);">Nota do time</summary>
+            <p class="mt-1">${esc(row.detalheMotivo)}</p>
+          </details>` : ''}
         </td>
         <td class="px-1 py-2 text-center no-print admin-only">
           <button onclick="removeChurn(${i})" style="color:#fca5a5;font-weight:700;font-size:13px;"
@@ -9798,6 +10169,9 @@ let _motivosCharts = { contratos:null, cadeiras:null, mrr:null };
 
 // Paleta de cores fixa por motivo — paleta INTERA
 const _MOTIVO_COLORS = {
+  'Contexto estratégico / negócio': '#00786F',
+  'Demanda / volume': '#C2410C',
+  'Performance / experiência do serviço': '#4F46E5',
   'Internalização':         '#000000',  // preto
   'Sem volume':             '#D4A017',  // mustard
   'Performance ruim':       '#9900FF',  // roxo INTERA
