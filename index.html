@@ -4997,6 +4997,8 @@ window.addEventListener('DOMContentLoaded', () => {
   _forecastClaraUmaVez();
   _forecastEbanxUmaVez();
   _forecastStefaniniUmaVez();
+  if (_claraFechadoUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
+  if (_olistRenovadoUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
   if (_deloitteFechadosUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
   _atualizarChurnPelaListaUmaVez();
   const carteiraReconciliada = _reconciliarContratosDezembroUmaVez();
@@ -5153,6 +5155,96 @@ function _forecastStefaniniUmaVez() {
                         expectativa: '30 dias', temperatura: 'Morno' });
   saveForecastDeals();
   return 1;
+}
+
+// Roda uma vez (14/12/2026): Olist renovou — 3 meses × R$ 17 mil = R$ 51 mil.
+// Entra no Q4 (REN), sai do Forecast e atualiza a mesma linha do contrato
+// (Olist III, fim 11/12/2026 → Olist IV, 04/01/2027 a 04/04/2027). Não é churn.
+// O card do HubSpot "Olist " (69264548232) fica bloqueado para não entrar duplicado.
+function _olistRenovadoUmaVez() {
+  const FLAG = 'olist_renovado_20261214';
+  if (localStorage.getItem(FLAG) === 'true') return 0;
+  localStorage.setItem(FLAG, 'true');
+  const HS = '69264548232';
+  hsDeleted.add(HS);
+  localStorage.setItem('hs_deleted', JSON.stringify([...hsDeleted]));
+  _ignorarDeals([HS]);
+  tableRows     = tableRows.filter(r => String(r.id) !== HS);
+  contratosRows = contratosRows.filter(c => String(c.dealId) !== HS);
+  cadeirasRows  = cadeirasRows.filter(c => String(c.dealId) !== HS);
+  let n = 0;
+  if (!tableRows.some(r => r.id === 'manual_olist_ren_20261214')) {
+    tableRows.push({
+      id: 'manual_olist_ren_20261214', cliente: 'Olist', servico: 'RPO', canal: 'REN',
+      valor: 51000, mensalidade: 17000, data: '14/12', mes: 'Dez', alocacoes: '1', tipo: 'GG',
+      semana: getSemana(new Date(2026, 11, 14)), ciclo: 0, source: 'manual'
+    });
+    n++;
+  }
+  saveTableState();
+  const c = contratosRows.find(x => x.id === 'cont_cart_27') ||
+            contratosRows.find(x => /^olist$/i.test((x.cliente || '').trim()));
+  if (c) Object.assign(c, { vigencia: 'abril/2027', inicio: '04/01/2027', fim: '04/04/2027', fimPrevisto: '04/04/2027',
+                            duracao: 3, cadeiras: 1, valorRPO: 17000, valorTotal: 51000,
+                            nomeContrato: 'Olist IV', referencia: 'IV', tipoVenda: 'Renovação' });
+  saveContratosState();
+  const k = cadeirasRows.find(x => x.id === 'cad_cart_27_0') ||
+            cadeirasRows.find(x => /^olist$/i.test((x.cliente || '').trim()));
+  if (k && Array.isArray(k.meses)) { k.meses[11] = 'ATIVO'; k.vigencia = 'abril/2027'; }
+  saveCadeirasState();
+  const antes = FORECAST_DEALS.length;
+  FORECAST_DEALS = FORECAST_DEALS.filter(f => !/^olist\b/i.test((f.cliente || '').trim()));
+  if (FORECAST_DEALS.length !== antes) saveForecastDeals();
+  log.info('q4.olist_renovado', { linhas: n });
+  return n;
+}
+
+// Roda uma vez (14/12/2026): Clara fechou — 3 meses × R$ 20 mil = R$ 60 mil (NTW,
+// indicação Felipe Farah). Entra no Q4, sai do Forecast e ganha contrato novo
+// começando hoje (14/12/2026 a 14/03/2027). O card do HubSpot (67934521704) fica
+// bloqueado para não entrar duplicado.
+function _claraFechadoUmaVez() {
+  const FLAG = 'clara_fechado_20261214';
+  if (localStorage.getItem(FLAG) === 'true') return 0;
+  localStorage.setItem(FLAG, 'true');
+  const HS = '67934521704';
+  hsDeleted.add(HS);
+  localStorage.setItem('hs_deleted', JSON.stringify([...hsDeleted]));
+  _ignorarDeals([HS]);
+  tableRows     = tableRows.filter(r => String(r.id) !== HS);
+  contratosRows = contratosRows.filter(c => String(c.dealId) !== HS);
+  cadeirasRows  = cadeirasRows.filter(c => String(c.dealId) !== HS);
+  const ID = 'manual_clara_ntw_20261214';
+  let n = 0;
+  if (!tableRows.some(r => r.id === ID)) {
+    tableRows.push({
+      id: ID, cliente: 'Clara', servico: 'RPO', canal: 'NTW',
+      valor: 60000, mensalidade: 20000, data: '14/12', mes: 'Dez', alocacoes: '1', tipo: 'GG',
+      semana: getSemana(new Date(2026, 11, 14)), ciclo: 0, source: 'manual'
+    });
+    n++;
+  }
+  saveTableState();
+  if (!contratosRows.some(c => c.id === 'cont_' + ID)) {
+    contratosRows.push({
+      id: 'cont_' + ID, dealId: ID, cliente: 'Clara', vigencia: 'março/2027',
+      inicio: '14/12/2026', fim: '14/03/2027', fimPrevisto: '14/03/2027', duracao: 3, cadeiras: 1,
+      valorRPO: 20000, valorTotal: 60000, nomeContrato: 'Clara I', referencia: 'I', tipoVenda: 'Novo',
+      tipoContrato: '', linkContrato: '', source: 'manual'
+    });
+  }
+  saveContratosState();
+  if (!cadeirasRows.some(c => c.id === 'cad_hs_' + ID)) {
+    const m = Array(12).fill(''); m[11] = 'ATIVO';
+    cadeirasRows.push({ id: 'cad_hs_' + ID, dealId: ID, servico: 'RPO', cliente: 'Clara',
+      vigencia: 'março/2027', dataInicio: '14/12', duracao: 3, meses: m, source: 'manual' });
+  }
+  saveCadeirasState();
+  const antes = FORECAST_DEALS.length;
+  FORECAST_DEALS = FORECAST_DEALS.filter(f => !/^clara\b/i.test((f.cliente || '').trim()));
+  if (FORECAST_DEALS.length !== antes) saveForecastDeals();
+  log.info('q4.clara_fechado', { linhas: n });
+  return n;
 }
 
 async function _autoPublicar() {
