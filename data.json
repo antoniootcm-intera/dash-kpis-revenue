@@ -81,7 +81,7 @@
       "alocacoes": "1",
       "tipo": "Enterprise",
       "semana": 10,
-      "ciclo": 0,
+      "ciclo": 46,
       "source": "manual"
     },
     {
@@ -101,6 +101,36 @@
       "cicloInicio": "2026-12-02",
       "cicloAceite": "2026-12-04",
       "cicloOrigem": "Proposta"
+    },
+    {
+      "id": "manual_olist_ren_20261214",
+      "cliente": "Olist",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 51000,
+      "mensalidade": 17000,
+      "data": "14/12",
+      "mes": "Dez",
+      "alocacoes": "1",
+      "tipo": "GG",
+      "semana": 11,
+      "ciclo": 28,
+      "source": "manual"
+    },
+    {
+      "id": "manual_clara_ntw_20261214",
+      "cliente": "Clara",
+      "servico": "RPO",
+      "canal": "NTW",
+      "valor": 60000,
+      "mensalidade": 20000,
+      "data": "14/12",
+      "mes": "Dez",
+      "alocacoes": "1",
+      "tipo": "GG",
+      "semana": 11,
+      "ciclo": 32,
+      "source": "manual"
     },
     {
       "id": "63186774909",
@@ -237,7 +267,7 @@
       "alocacoes": "1",
       "tipo": "GG",
       "semana": 5,
-      "ciclo": 0,
+      "ciclo": 51,
       "createdate": "2026-10-30T18:03:56.425Z",
       "mesCreate": "Out",
       "anoCreate": 2026,
@@ -945,7 +975,7 @@
       "id": "cad_cart_27_0",
       "servico": "RPO",
       "cliente": "Olist",
-      "vigencia": "dezembro/2026",
+      "vigencia": "abril/2027",
       "dataInicio": "11/12/2026",
       "duracao": 3,
       "meses": [
@@ -960,7 +990,7 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "ATIVO"
       ],
       "source": "manual",
       "contratoId": "cont_cart_27",
@@ -1238,15 +1268,39 @@
       ],
       "source": "manual",
       "contratoId": "cont_manual_deloitte_up_20261207"
+    },
+    {
+      "id": "cad_hs_manual_clara_ntw_20261214",
+      "dealId": "manual_clara_ntw_20261214",
+      "servico": "RPO",
+      "cliente": "Clara",
+      "vigencia": "março/2027",
+      "dataInicio": "14/12",
+      "duracao": 3,
+      "meses": [
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO"
+      ],
+      "source": "manual"
     }
   ],
   "contratos_rows": [
     {
       "id": "cont_cart_27",
       "cliente": "Olist",
-      "vigencia": "dezembro/2026",
-      "inicio": "03/09/2026",
-      "fim": "11/12/2026",
+      "vigencia": "abril/2027",
+      "inicio": "04/01/2027",
+      "fim": "04/04/2027",
       "duracao": 3,
       "cadeiras": 1,
       "valorRPO": 17000,
@@ -1255,11 +1309,11 @@
       "linkContrato": "",
       "source": "manual",
       "dealId": "manual_1788467102111",
-      "nomeContrato": "Olist III",
+      "nomeContrato": "Olist IV",
       "vertical": "",
-      "referencia": "III",
-      "tipoVenda": "Resgate",
-      "fimPrevisto": "03/12/2026"
+      "referencia": "IV",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "04/04/2027"
     },
     {
       "id": "cont_cart_25",
@@ -1771,6 +1825,25 @@
       "referencia": "III",
       "tipoVenda": "Renovação",
       "fimPrevisto": "14/11/2027"
+    },
+    {
+      "id": "cont_manual_clara_ntw_20261214",
+      "dealId": "manual_clara_ntw_20261214",
+      "cliente": "Clara",
+      "vigencia": "março/2027",
+      "inicio": "14/12/2026",
+      "fim": "14/03/2027",
+      "fimPrevisto": "14/03/2027",
+      "duracao": 3,
+      "cadeiras": 1,
+      "valorRPO": 20000,
+      "valorTotal": 60000,
+      "nomeContrato": "Clara I",
+      "referencia": "I",
+      "tipoVenda": "Novo",
+      "tipoContrato": "",
+      "linkContrato": "",
+      "source": "manual"
     }
   ],
   "contratos_encerrados": [
@@ -3373,24 +3446,6 @@
       "temperatura": "Quente"
     },
     {
-      "cliente": "Clara",
-      "canal": "NTW",
-      "prazo": "3 meses",
-      "mrr": 20000,
-      "valor": 60000,
-      "expectativa": "Esta semana",
-      "temperatura": "Quente"
-    },
-    {
-      "cliente": "Olist",
-      "canal": "REN",
-      "prazo": "3 meses",
-      "mrr": 17000,
-      "valor": 51000,
-      "expectativa": "Próxima semana",
-      "temperatura": "Quente"
-    },
-    {
       "cliente": "Ebanx",
       "canal": "REN",
       "prazo": "6 meses",
@@ -3446,7 +3501,9 @@
     "68392372827",
     "60646073890",
     "manual_1783341120002",
-    "manual_1794335997499"
+    "manual_1794335997499",
+    "69264548232",
+    "67934521704"
   ],
   "cadeiras_extra_q": {
     "Q3": {
@@ -3953,7 +4010,8 @@
       "canal": "INB",
       "mensalidade": 17000,
       "alocacoes": "1",
-      "tipo": "GG"
+      "tipo": "GG",
+      "ciclo": 51
     },
     "66440424985": {
       "valor": 144000,
@@ -4009,7 +4067,9 @@
     "60786247438",
     "61052851828",
     "60694988816",
-    "65664477567"
+    "65664477567",
+    "69264548232",
+    "67934521704"
   ],
   "cac_state": {
     "midia": [
@@ -4198,9 +4258,9 @@
   },
   "viewer_password_hash": "e00ef35b38629774fde1de278f2464d26001678b3d0e091e75034d5333de6d31",
   "okr_state": {
-    "input-realizado": "982000",
+    "input-realizado": "1093000",
     "input-clientes": "0",
-    "input-duracao": "56",
+    "input-duracao": "55",
     "cac-gastos": "0",
     "chart-meta": "1800000",
     "chart-periodo": "semanas",
@@ -4208,5 +4268,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-11T21:00:10.281Z"
+  "snapshot_at": "2026-12-15T21:00:11.098Z"
 }
