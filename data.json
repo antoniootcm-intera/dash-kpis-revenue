@@ -133,6 +133,21 @@
       "source": "manual"
     },
     {
+      "id": "manual_stefanini_ren_20261215",
+      "cliente": "Stefanini",
+      "servico": "RPO",
+      "canal": "REN",
+      "valor": 61400,
+      "mensalidade": 15350,
+      "data": "15/12",
+      "mes": "Dez",
+      "alocacoes": "1",
+      "tipo": "Enterprise",
+      "semana": 11,
+      "ciclo": 0,
+      "source": "manual"
+    },
+    {
       "id": "63186774909",
       "cliente": "Localiza",
       "servico": "RPO",
@@ -1292,6 +1307,30 @@
         "ATIVO"
       ],
       "source": "manual"
+    },
+    {
+      "id": "cad_hs_manual_stefanini_ren_20261215",
+      "dealId": "manual_stefanini_ren_20261215",
+      "servico": "RPO",
+      "cliente": "Stefanini",
+      "vigencia": "abril/2027",
+      "dataInicio": "15/12",
+      "duracao": 4,
+      "meses": [
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO",
+        "ATIVO"
+      ],
+      "source": "manual"
     }
   ],
   "contratos_rows": [
@@ -1841,6 +1880,26 @@
       "nomeContrato": "Clara I",
       "referencia": "I",
       "tipoVenda": "Novo",
+      "tipoContrato": "",
+      "linkContrato": "",
+      "source": "manual"
+    },
+    {
+      "id": "cont_manual_stefanini_ren_20261215",
+      "dealId": "manual_stefanini_ren_20261215",
+      "cliente": "Stefanini",
+      "vigencia": "abril/2027",
+      "inicio": "15/12/2026",
+      "fim": "15/04/2027",
+      "fimPrevisto": "15/04/2027",
+      "duracao": 4,
+      "cadeiras": 1,
+      "valorRPO": 15350,
+      "valorTotal": 61400,
+      "nomeContrato": "Stefanini",
+      "referencia": "",
+      "tipoVenda": "Resgate",
+      "observacao": "Contrato em dólar: US$ 2.700/mês. Valor em reais pela cotação de 07/12/2026.",
       "tipoContrato": "",
       "linkContrato": "",
       "source": "manual"
@@ -3453,15 +3512,6 @@
       "valor": 102000,
       "expectativa": "Próxima semana",
       "temperatura": "Quente"
-    },
-    {
-      "cliente": "Stefanini (US$ 2.700/mês)",
-      "canal": "REN",
-      "prazo": "4 meses",
-      "mrr": 15350,
-      "valor": 61400,
-      "expectativa": "30 dias",
-      "temperatura": "Morno"
     }
   ],
   "deals_ignorados": [
@@ -4258,9 +4308,9 @@
   },
   "viewer_password_hash": "e00ef35b38629774fde1de278f2464d26001678b3d0e091e75034d5333de6d31",
   "okr_state": {
-    "input-realizado": "1093000",
+    "input-realizado": "1154400",
     "input-clientes": "0",
-    "input-duracao": "55",
+    "input-duracao": "54",
     "cac-gastos": "0",
     "chart-meta": "1800000",
     "chart-periodo": "semanas",
@@ -4268,5 +4318,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-15T21:00:11.098Z"
+  "snapshot_at": "2026-12-16T21:00:08.777Z"
 }
