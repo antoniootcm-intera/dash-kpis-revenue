@@ -228,6 +228,23 @@
       "_locked": true
     },
     {
+      "id": "66021755783",
+      "cliente": "Riachuelo",
+      "servico": "RPO",
+      "canal": "N/D",
+      "valor": 80000,
+      "data": "18/12",
+      "mes": "Dez",
+      "alocacoes": "",
+      "tipo": "N/D",
+      "semana": 12,
+      "ciclo": 0,
+      "createdate": "2026-10-15T14:49:54.928Z",
+      "mesCreate": "Out",
+      "anoCreate": 2026,
+      "source": "hs"
+    },
+    {
       "id": "66137392498",
       "cliente": "Cielo Fortaleza",
       "servico": "RPO",
@@ -1331,6 +1348,29 @@
         "ATIVO"
       ],
       "source": "manual"
+    },
+    {
+      "id": "cad_hs_66021755783",
+      "dealId": "66021755783",
+      "servico": "RPO",
+      "cliente": "Riachuelo",
+      "vigencia": "",
+      "dataInicio": "18/12",
+      "meses": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "ATIVO"
+      ],
+      "source": "hs"
     }
   ],
   "contratos_rows": [
@@ -1903,6 +1943,21 @@
       "tipoContrato": "",
       "linkContrato": "",
       "source": "manual"
+    },
+    {
+      "id": "cont_66021755783",
+      "dealId": "66021755783",
+      "cliente": "Riachuelo",
+      "vigencia": "",
+      "inicio": "18/12",
+      "fim": "",
+      "duracao": null,
+      "cadeiras": null,
+      "valorRPO": null,
+      "valorTotal": 80000,
+      "tipoContrato": "",
+      "linkContrato": "",
+      "source": "hs"
     }
   ],
   "contratos_encerrados": [
@@ -3512,6 +3567,15 @@
       "valor": 102000,
       "expectativa": "Próxima semana",
       "temperatura": "Quente"
+    },
+    {
+      "cliente": "Riachuelo",
+      "canal": "REN",
+      "prazo": "5 meses",
+      "mrr": 16000,
+      "valor": 80000,
+      "expectativa": "Esta semana",
+      "temperatura": "Quente"
     }
   ],
   "deals_ignorados": [
@@ -4310,7 +4374,7 @@
   "okr_state": {
     "input-realizado": "1154400",
     "input-clientes": "0",
-    "input-duracao": "54",
+    "input-duracao": "52",
     "cac-gastos": "0",
     "chart-meta": "1800000",
     "chart-periodo": "semanas",
@@ -4318,5 +4382,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-17T21:00:10.441Z"
+  "snapshot_at": "2026-12-18T21:00:08.637Z"
 }
