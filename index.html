@@ -4998,6 +4998,7 @@ window.addEventListener('DOMContentLoaded', () => {
   _forecastEbanxUmaVez();
   _forecastStefaniniUmaVez();
   if (_stefaniniFechadoUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
+  if (_ebanxRenovadoUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
   if (_claraFechadoUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
   if (_olistRenovadoUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
   if (_deloitteFechadosUmaVez() > 0) { renderTable(); renderContratos(); renderCadeiras(); renderForecastDeals(); _atualizarRealizadoPelaTabela(); }
@@ -5288,6 +5289,63 @@ function _stefaniniFechadoUmaVez() {
   if (FORECAST_DEALS.length !== antes) saveForecastDeals();
   log.info('q4.stefanini_fechado', { linhas: n });
   return n;
+}
+
+// Roda uma vez (23/12/2026): Ebanx renovou — 6 meses × R$ 17 mil = R$ 102 mil.
+// Entra no Q4 (REN), sai do Forecast (só a linha REN; o upsell de R$ 102 mil continua
+// aberto) e atualiza a mesma linha do contrato: Ebanx IV (fim 24/12/2026) vira histórico
+// "renovado" e passa a Ebanx V, 24/12/2026 a 24/06/2027. Não é churn.
+// O card do HubSpot "Ebanx | Rebeca | Ren" (65791260073) fica bloqueado para não duplicar.
+// Também corrige cadeiras de Clara, Stefanini e Olist: a coluna "Final" estava com data
+// errada e, em Clara e Stefanini, Jan–Nov em branco tinham virado ATIVO.
+function _ebanxRenovadoUmaVez() {
+  const FLAG = 'ebanx_renovado_20261223';
+  if (localStorage.getItem(FLAG) === 'true') return 0;
+  localStorage.setItem(FLAG, 'true');
+  const HS = '65791260073', ID = 'manual_ebanx_ren_20261223';
+  hsDeleted.add(HS);
+  localStorage.setItem('hs_deleted', JSON.stringify([...hsDeleted]));
+  _ignorarDeals([HS]);
+  tableRows     = tableRows.filter(r => String(r.id) !== HS);
+  contratosRows = contratosRows.filter(c => String(c.dealId) !== HS);
+  cadeirasRows  = cadeirasRows.filter(c => String(c.dealId) !== HS);
+  if (!tableRows.some(r => r.id === ID)) {
+    tableRows.push({
+      id: ID, cliente: 'Ebanx', servico: 'RPO', canal: 'REN',
+      valor: 102000, mensalidade: 17000, data: '23/12', mes: 'Dez', alocacoes: '1', tipo: 'GG',
+      semana: getSemana(new Date(2026, 11, 23)), ciclo: 0, source: 'manual'
+    });
+  }
+  saveTableState();
+  const c = contratosRows.find(x => x.id === 'cont_cart_25');
+  if (c && c.nomeContrato !== 'Ebanx V') {
+    contratosEncerrados.push({ ...JSON.parse(JSON.stringify(c)), status: 'renovado', historico: true,
+                               dataSaida: c.fim || '24/12/2026', mesSaida: 'Dez' });
+    saveContratosEncerrados();
+    Object.assign(c, { vigencia: 'junho/2027', inicio: '24/12/2026', fim: '24/06/2027', fimPrevisto: '24/06/2027',
+                       duracao: 6, cadeiras: 1, valorRPO: 17000, valorTotal: 102000,
+                       nomeContrato: 'Ebanx V', referencia: 'V', tipoVenda: 'Renovação' });
+  }
+  saveContratosState();
+  const k = cadeirasRows.find(x => x.id === 'cad_cart_25_0');
+  if (k && Array.isArray(k.meses)) {
+    k.meses[11] = 'ATIVO';
+    Object.assign(k, { vigencia: 'junho/2027', dataInicio: '24/06/2027', duracao: 6 });
+  }
+  [['cad_hs_manual_clara_ntw_20261214', '14/12', '14/03/2027', true],
+   ['cad_hs_manual_stefanini_ren_20261215', '15/12', '15/04/2027', true],
+   ['cad_cart_27_0', '11/12/2026', '04/04/2027', false]].forEach(([id, errada, certa, limparMeses]) => {
+    const cad = cadeirasRows.find(x => x.id === id);
+    if (!cad || cad.dataInicio !== errada) return;
+    cad.dataInicio = certa;
+    if (limparMeses) for (let m = 0; m < 11; m++) cad.meses[m] = 'DESALOCADO';
+  });
+  saveCadeirasState();
+  const antes = FORECAST_DEALS.length;
+  FORECAST_DEALS = FORECAST_DEALS.filter(f => !(/^ebanx$/i.test((f.cliente || '').trim()) && f.canal === 'REN' && +f.valor === 102000));
+  if (FORECAST_DEALS.length !== antes) saveForecastDeals();
+  log.info('q4.ebanx_renovado', {});
+  return 1;
 }
 
 async function _autoPublicar() {
