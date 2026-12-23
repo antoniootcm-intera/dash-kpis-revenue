@@ -148,21 +148,19 @@
       "source": "manual"
     },
     {
-      "id": "63186774909",
-      "cliente": "Localiza",
+      "id": "manual_ebanx_ren_20261223",
+      "cliente": "Ebanx",
       "servico": "RPO",
-      "canal": "Ren",
-      "valor": 0,
-      "data": "07/12",
+      "canal": "REN",
+      "valor": 102000,
+      "mensalidade": 17000,
+      "data": "23/12",
       "mes": "Dez",
-      "alocacoes": "",
-      "tipo": "N/D",
-      "semana": 10,
+      "alocacoes": "1",
+      "tipo": "GG",
+      "semana": 12,
       "ciclo": 0,
-      "createdate": "2026-07-27T19:18:20.685Z",
-      "mesCreate": "Jul",
-      "anoCreate": 2026,
-      "source": "hs"
+      "source": "manual"
     },
     {
       "id": "65211167512",
@@ -231,18 +229,20 @@
       "id": "66021755783",
       "cliente": "Riachuelo",
       "servico": "RPO",
-      "canal": "N/D",
+      "canal": "REN",
       "valor": 80000,
       "data": "18/12",
       "mes": "Dez",
-      "alocacoes": "",
-      "tipo": "N/D",
+      "alocacoes": "1",
+      "tipo": "Enterprise",
       "semana": 12,
       "ciclo": 0,
       "createdate": "2026-10-15T14:49:54.928Z",
       "mesCreate": "Out",
       "anoCreate": 2026,
-      "source": "hs"
+      "source": "hs",
+      "mensalidade": 16000,
+      "_locked": true
     },
     {
       "id": "66137392498",
@@ -833,9 +833,9 @@
       "id": "cad_cart_25_0",
       "servico": "RPO",
       "cliente": "Ebanx",
-      "vigencia": "dezembro/2026",
-      "dataInicio": "24/12/2026",
-      "duracao": 4,
+      "vigencia": "junho/2027",
+      "dataInicio": "24/06/2027",
+      "duracao": 6,
       "meses": [
         "ATIVO",
         "ATIVO",
@@ -848,7 +848,7 @@
         "ATIVO",
         "ATIVO",
         "ATIVO",
-        "DESALOCAÇÃO"
+        "ATIVO"
       ],
       "source": "manual",
       "contratoId": "cont_cart_25",
@@ -1008,7 +1008,7 @@
       "servico": "RPO",
       "cliente": "Olist",
       "vigencia": "abril/2027",
-      "dataInicio": "11/12/2026",
+      "dataInicio": "04/04/2027",
       "duracao": 3,
       "meses": [
         "DESALOCADO",
@@ -1307,20 +1307,20 @@
       "servico": "RPO",
       "cliente": "Clara",
       "vigencia": "março/2027",
-      "dataInicio": "14/12",
+      "dataInicio": "14/03/2027",
       "duracao": 3,
       "meses": [
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
         "ATIVO"
       ],
       "source": "manual"
@@ -1331,20 +1331,20 @@
       "servico": "RPO",
       "cliente": "Stefanini",
       "vigencia": "abril/2027",
-      "dataInicio": "15/12",
+      "dataInicio": "15/04/2027",
       "duracao": 4,
       "meses": [
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
-        "ATIVO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
+        "DESALOCADO",
         "ATIVO"
       ],
       "source": "manual"
@@ -1397,22 +1397,22 @@
     {
       "id": "cont_cart_25",
       "cliente": "Ebanx",
-      "vigencia": "dezembro/2026",
-      "inicio": "18/08/2026",
-      "fim": "24/12/2026",
-      "duracao": 4,
+      "vigencia": "junho/2027",
+      "inicio": "24/12/2026",
+      "fim": "24/06/2027",
+      "duracao": 6,
       "cadeiras": 1,
       "valorRPO": 17000,
-      "valorTotal": 68000,
+      "valorTotal": 102000,
       "tipoContrato": "Contrato Assinado",
       "linkContrato": "",
       "source": "manual",
       "dealId": "manual_1783345973480",
-      "nomeContrato": "Ebanx IV",
+      "nomeContrato": "Ebanx V",
       "vertical": "",
-      "referencia": "IV",
+      "referencia": "V",
       "tipoVenda": "Renovação",
-      "fimPrevisto": "18/12/2026"
+      "fimPrevisto": "24/06/2027"
     },
     {
       "id": "cont_cart_10",
@@ -2153,6 +2153,30 @@
       "historico": true,
       "dataSaida": "28/11/2026",
       "mesSaida": "Nov"
+    },
+    {
+      "id": "cont_cart_25",
+      "cliente": "Ebanx",
+      "vigencia": "dezembro/2026",
+      "inicio": "18/08/2026",
+      "fim": "24/12/2026",
+      "duracao": 4,
+      "cadeiras": 1,
+      "valorRPO": 17000,
+      "valorTotal": 68000,
+      "tipoContrato": "Contrato Assinado",
+      "linkContrato": "",
+      "source": "manual",
+      "dealId": "manual_1783345973480",
+      "nomeContrato": "Ebanx IV",
+      "vertical": "",
+      "referencia": "IV",
+      "tipoVenda": "Renovação",
+      "fimPrevisto": "18/12/2026",
+      "status": "renovado",
+      "historico": true,
+      "dataSaida": "24/12/2026",
+      "mesSaida": "Dez"
     }
   ],
   "churn_rows": [
@@ -3561,29 +3585,11 @@
     },
     {
       "cliente": "Ebanx",
-      "canal": "REN",
-      "prazo": "6 meses",
-      "mrr": 17000,
-      "valor": 102000,
-      "expectativa": "Próxima semana",
-      "temperatura": "Quente"
-    },
-    {
-      "cliente": "Riachuelo",
-      "canal": "REN",
-      "prazo": "5 meses",
-      "mrr": 16000,
-      "valor": 80000,
-      "expectativa": "Esta semana",
-      "temperatura": "Quente"
-    },
-    {
-      "cliente": "Ebanx",
       "canal": "UP",
       "prazo": "6 meses",
       "mrr": 17000,
       "valor": 102000,
-      "expectativa": "Próxima semana"
+      "expectativa": "Mais de 30 dias"
     }
   ],
   "deals_ignorados": [
@@ -3625,7 +3631,8 @@
     "manual_1783341120002",
     "manual_1794335997499",
     "69264548232",
-    "67934521704"
+    "67934521704",
+    "65791260073"
   ],
   "cadeiras_extra_q": {
     "Q3": {
@@ -4173,6 +4180,12 @@
       "cicloInicio": "2026-11-18",
       "cicloAceite": "2026-11-19",
       "cicloOrigem": "Proposta"
+    },
+    "66021755783": {
+      "canal": "REN",
+      "mensalidade": 16000,
+      "alocacoes": "1",
+      "tipo": "Enterprise"
     }
   },
   "hs_deleted": [
@@ -4191,7 +4204,9 @@
     "60694988816",
     "65664477567",
     "69264548232",
-    "67934521704"
+    "67934521704",
+    "63186774909",
+    "65791260073"
   ],
   "cac_state": {
     "midia": [
@@ -4380,9 +4395,9 @@
   },
   "viewer_password_hash": "e00ef35b38629774fde1de278f2464d26001678b3d0e091e75034d5333de6d31",
   "okr_state": {
-    "input-realizado": "1154400",
+    "input-realizado": "1336400",
     "input-clientes": "0",
-    "input-duracao": "52",
+    "input-duracao": "55",
     "cac-gastos": "0",
     "chart-meta": "1800000",
     "chart-periodo": "semanas",
@@ -4390,5 +4405,5 @@
   },
   "realizado_locked": true,
   "active_tab": "dashboard",
-  "snapshot_at": "2026-12-22T21:00:09.813Z"
+  "snapshot_at": "2026-12-23T21:00:09.174Z"
 }
